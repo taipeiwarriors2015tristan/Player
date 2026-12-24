@@ -20,7 +20,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #s{font-size:25px;line-height:1.45;font-weight:700;margin:0;overflow-wrap:anywhere}p{margin:0}#z{margin-top:8px;font-size:20px;color:var(--soft)}.sm{font-size:16px;color:var(--soft)}
 .subs #box{width:min(100%,calc(44vh*16/9));margin:auto}#bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;border-bottom:2px solid var(--line)}#bar button{padding:4px 6px;min-height:46px;font-size:17px}
-#cues{padding:8px 0 45vh}.cue{padding:12px 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;border-left:6px solid transparent;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cue small{color:var(--soft);font-size:15px;padding-top:5px;display:block}.cue .l{grid-row:1/span 2;display:grid;gap:6px;align-content:start;justify-items:start}.cue .add{min-height:40px;padding:2px 10px;font-size:15px;border-width:1.5px;border-radius:20px}.cue .add.got{background:var(--ink);color:var(--bg)}.cue b{font-weight:500;font-size:23px;line-height:1.45;overflow-wrap:anywhere}.cue i{grid-column:2;font-style:normal;color:var(--soft)}
+#cues{padding:8px 0 45vh}.cue{content-visibility:auto;contain-intrinsic-size:auto 110px;padding:12px 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;border-left:6px solid transparent;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cue small{color:var(--soft);font-size:15px;padding-top:5px;display:block}.cue .l{grid-row:1/span 2;display:grid;gap:6px;align-content:start;justify-items:start}.cue .add{min-height:40px;padding:2px 10px;font-size:15px;border-width:1.5px;border-radius:20px}.cue .add.got{background:var(--ink);color:var(--bg)}.cue b{font-weight:500;font-size:23px;line-height:1.45;overflow-wrap:anywhere}.cue i{grid-column:2;font-style:normal;color:var(--soft)}
 .cue.now{border-color:var(--ink);background:light-dark(#fff0b8,#24304a)}.cue.now b{font-weight:800}
 .hide .cue b,.hide .cue i{filter:blur(8px)}#cues:not(.zh) i{display:none}
 .w.on{--h:light-dark(#111,#fff);background:var(--h);color:light-dark(#fff,#111);box-shadow:0 0 0 4px var(--h)}.w.got{text-decoration:underline 3px;text-underline-offset:5px}
@@ -31,7 +31,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <body>
 <main>
 <div id="top"><div id="box"><div id="p"></div></div><div id="bar" hidden><button id="sp" class="go">播放</button><button id="sr">重聽這句</button><button id="sw">整句不熟</button><button id="ss" aria-pressed="false">慢速</button><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button></div></div>
-<div id="subs" hidden><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 10 版）</p><div id="cues"></div></div>
+<div id="subs" hidden><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 11 版）</p><div id="cues"></div></div>
 <div class="in" id="one">
 <p id="msg" role="status" hidden></p>
 <div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
@@ -39,7 +39,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="slow" aria-pressed="false">慢速</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 10 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 11 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -68,8 +68,8 @@ async function read(){
     const x=await unpack(c);
     /* then open the page afresh at its short address, with the subtitles waiting in this browser: a phone that opened a very long address may never load the player */
     if(x&&c.length>3000){save({i:id,g,x});if(stored()?.x===x&&!/[?&]s=/.test(location.search)){away=true;location.replace(location.pathname+'?s='+Date.now().toString(36)+`#v=${v}&i=${id}&g=${g}&m=1${q.get('o')?'&o=1':''}`);return}}
-    if(x){const o={i:id,g,x};save(o);t=resume();subsOn(o);if(q.get('o'))more(id)}else say('字幕讀取失敗，請回 app 再按一次。')}
-  else if(v&&q.get('m')&&stored()){free=true;t=resume();subsOn(stored());if(q.get('o'))more(id)}
+    if(x){const o={i:id,g,x};save(o);t=resume();soon(o,q.get('o')&&id)}else say('字幕讀取失敗，請回 app 再按一次。')}
+  else if(v&&q.get('m')&&stored()){free=true;t=resume();soon(stored(),q.get('o')&&id)}
   else $('whole').hidden=!stored()}
 /* ---- the whole video with the person's own subtitles ---- */
 let away=false,S=null,L=[],nowN=-1,still=0,bag=[],pick=null,hold=null,eaten=0;
@@ -86,14 +86,21 @@ function save(o){try{const l=JSON.parse(localStorage.getItem('fx-subs')||'[]').f
 const clock=n=>{n=Math.floor(n);const h=Math.floor(n/3600),m=Math.floor(n/60)%60,s=String(n%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const spans=t=>{let o='',i=0;for(const m of t.matchAll(TOK)){o+=esc(t.slice(i,m.index))+'<span class="w">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(t.slice(i))};
-function subsOff(){S=null;document.body.classList.remove('subs');$('subs').hidden=$('bar').hidden=true;$('one').hidden=false;$('bk').hidden=true}
+function subsOff(){S=pend=null;document.body.classList.remove('subs');$('subs').hidden=$('bar').hidden=true;$('one').hidden=false;$('bk').hidden=true}
+let pend=null,stage='';
+function soon(o,m){pend={o,m};document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;$('cues').textContent='';
+  if(ready)return arrive();say('影片載入中，字幕接著就會出現…');setTimeout(()=>{if(pend&&!ready){arrive();say('影片載入太久（'+(stage||'等待 YouTube')+'）。字幕先放出來，請按「重新載入」再試。');$('sp').textContent='重新載入'}},14000)}
+function arrive(){const p=pend;pend=null;if(p){subsOn(p.o);if(p.m)more(p.m)}}
 function subsOn(o){S=o;nowN=-1;L=o.x.split('\n').map(l=>{const[a,x,z]=l.split('\t');return{t:+a,x:x||'',z:z||''}}).filter(x=>x.t>=0);
   document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;zhUi(L.some(x=>x.z)&&(()=>{try{return localStorage.getItem('fx-zh')!=='0'}catch{return true}})());
-  $('cues').lang=o.g;$('cues').innerHTML=L.map((x,n)=>`<div class="cue" data-n="${n}"><div class="l"><small>${clock(x.t)}</small><button class="add" data-a="${n}" aria-label="整句加入不熟">＋整句</button></div><b>${spans(x.x)}</b>${x.z?`<i lang="zh-Hant">${esc(x.z)}</i>`:''}</div>`).join('');
+  $('cues').lang=o.g;$('cues').textContent='';const mine=L;let k=0;
+  /* a few lines at a time, so that a long video never makes the phone wait */
+  const put=()=>{if(L!==mine)return;let h='';const z=Math.min(L.length,k+25);for(;k<z;k++){const x=L[k];h+=`<div class="cue" data-n="${k}"><div class="l"><small>${clock(x.t)}</small><button class="add" data-a="${k}" aria-label="整句加入不熟">＋整句</button></div><b>${spans(x.x)}</b>${x.z?`<i lang="zh-Hant">${esc(x.z)}</i>`:''}</div>`}
+    $('cues').insertAdjacentHTML('beforeend',h);if(k<L.length)setTimeout(put,30);else{bagUi();$('cues').querySelectorAll('.now').forEach(e=>e.classList.remove('now'));nowN=-1;cueUi()}};put();
   try{bag=JSON.parse(localStorage.getItem('fx-bag-'+o.i)||'[]')}catch{bag=[]}bagUi();cueUi()}
 const cueEl=n=>$('cues').children[n];
 function cueUi(){if(ready||$('sp').textContent!=='重新載入')$('sp').textContent=ready&&P.getPlayerState?.()===1?'暫停':'播放';if(!S||!ready)return;const n=P.getCurrentTime?.()||0;let k=-1;while(k+1<L.length&&L[k+1].t<=n+.25)k++;if(k===nowN)return;
-  cueEl(nowN)?.classList.remove('now');nowN=k;const el=cueEl(k);if(!el)return;el.classList.add('now');if(Date.now()>still&&!pick)scrollTo({top:scrollY+el.getBoundingClientRect().top-$('top').getBoundingClientRect().bottom-6,behavior:'smooth'})}
+  cueEl(nowN)?.classList.remove('now');nowN=k;const el=cueEl(k);if(!el)return;el.classList.add('now');if(Date.now()>still&&!pick){const go=()=>{const d=el.getBoundingClientRect().top-$('top').getBoundingClientRect().bottom-6,far=Math.abs(d)>1500;if(Math.abs(d)>2)scrollTo({top:scrollY+d,behavior:far?'auto':'smooth'});return far};if(go())for(const w of[150,500])setTimeout(()=>{if(nowN===k&&Date.now()>still)go()},w)}}
 setInterval(()=>{if(S)cueUi()},200);
 for(const n of['touchmove','wheel'])addEventListener(n,()=>{still=Date.now()+5000},{passive:true});
 const play=x=>{free=true;if(x!=null&&ready){still=0;from(x)}else if(ready){say('');P.setPlaybackRate(rate);P.playVideo()}else say('影片還在載入，請稍等一下。')};
@@ -134,9 +141,9 @@ function from(x){if(!ready)return say('影片還在載入，請稍等一下。')
 const ERR={2:'影片連結不正確。',5:'這個瀏覽器無法播放這支影片。',100:'影片已被移除或設為私人。',101:'這支影片的擁有者不允許在其他網頁播放，請按「YouTube」。',150:'這支影片的擁有者不允許在其他網頁播放，請按「YouTube」。',153:'YouTube 無法確認這個網頁的來源。請改用 Safari 或 Chrome 打開。'};
 function make(){
   if(away||P||!v||!window.YT?.Player)return;
-  setTimeout(()=>{if(!ready){say('影片載入太久。請檢查網路，再按「重新載入」。');$('sp').textContent=$('play').textContent='重新載入'}},12000);
-  P=new YT.Player('p',{videoId:v,playerVars:{widget_referrer:location.origin+location.pathname,start:Math.floor(t),playsinline:1,rel:0,origin:location.origin},events:{
-    onReady(){ready=true;say('');if(auto||S)from(t)},onStateChange(){label();if(S)cueUi();if(P.getPlayerState()===1)say('')},onError(x){clearTimeout(wait);bad=true;say(ERR[x.data]||'影片無法播放（代碼 '+x.data+'）。')}}});
+  setTimeout(()=>{if(!ready&&!S&&!pend){say('影片載入太久。請檢查網路，再按「重新載入」。');$('sp').textContent=$('play').textContent='重新載入'}},12000);
+  stage='播放器沒有回應';P=new YT.Player('p',{videoId:v,playerVars:{widget_referrer:location.origin+location.pathname,start:Math.floor(t),playsinline:1,rel:0,origin:location.origin},events:{
+    onReady(){ready=true;stage='';say('');const sub=S||pend;if(auto||sub)from(t);if(pend)setTimeout(arrive,300)},onStateChange(){label();if(S)cueUi();if(P.getPlayerState()===1)say('')},onError(x){clearTimeout(wait);bad=true;say(ERR[x.data]||'影片無法播放（代碼 '+x.data+'）。')}}});
 }
 window.onYouTubeIframeAPIReady=make;
 /* Going back to the start: phones report the time late and may pause after a jump. So jump once, wait until the
@@ -162,7 +169,7 @@ $('auto').onclick=()=>{auto=!auto;keep('auto',auto);marks()};
 $('slow').onclick=()=>{rate=rate===1?.75:1;$('slow').setAttribute('aria-pressed',rate!==1);if(ready)P.setPlaybackRate(rate)};
 $('show').onclick=()=>{const h=$('both').hidden,n=$('z').textContent?'原句和翻譯':'原句';$('both').hidden=!h;$('show').textContent=(h?'隱藏':'顯示')+n};
 addEventListener('hashchange',async()=>{const old=v;await read();if(away)return;if(!v)return;if(!P)return make();if(!ready)return;if(v!==old)P[auto?'loadVideoById':'cueVideoById']({videoId:v,startSeconds:t});else if(auto)from(t);else{P.pauseVideo();P.seekTo(t,true)}});
-read().then(()=>{if(away)return;make();const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onerror=()=>say('連不上 YouTube，請檢查網路後重新整理。');document.head.append(j)});
+read().then(()=>{if(away)return;make();const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onload=()=>stage='等待播放器';j.onerror=()=>say('連不上 YouTube，請檢查網路後重新整理。');document.head.append(j)});
 </script>
 </body>
 </html>
