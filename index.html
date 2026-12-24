@@ -39,7 +39,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="slow" aria-pressed="false">慢速</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 7 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 8 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -66,7 +66,7 @@ async function read(){
   else $('whole').hidden=!stored()}
 /* ---- the whole video with the person's own subtitles ---- */
 let S=null,L=[],nowN=-1,still=0,bag=[],pick=null,hold=null,eaten=0;
-const TOK=/aujourd['’]hui|quelqu['’]une?|(?:(?!\p{Script=Han})[\p{L}\p{M}])+(?:-(?:(?!\p{Script=Han})[\p{L}\p{M}])+)*/giu; /* the same rule as in the app, since words travel as numbers */
+const TOK=/(?:(?!\p{Script=Han})[\p{L}\p{M}])+['’](?:t|s|re|ve|ll|d|m)(?![\p{L}\p{M}])|aujourd['’]hui|quelqu['’]une?|(?:(?!\p{Script=Han})[\p{L}\p{M}])+(?:-(?:(?!\p{Script=Han})[\p{L}\p{M}])+)*/giu; /* the same rule as in the app, since words travel as numbers */
 const APP='https://claude.ai/artifact/9cXp5VT5K7DoauTHPmi8mr';
 async function unpack(c){try{const u=Uint8Array.from(atob(c.slice(1).replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));return c[0]==='z'?await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(u)}catch{return''}}
 const stored=()=>{try{const o=JSON.parse(localStorage.getItem('fx-subs')||'[]').find(x=>x.v===v);return o&&o.x?o:null}catch{return null}};
