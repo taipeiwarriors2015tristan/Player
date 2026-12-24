@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <title>影片跳播</title>
 <style>
+#on{grid-column:1/-1}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111a2e);--ink:light-dark(#1d1113,#f3f1f0);--soft:light-dark(#625457,#bfc4d2);--line:light-dark(#d9d0d1,#3b4763)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 system-ui,"PingFang TC","Noto Sans TC",sans-serif}
@@ -27,16 +28,18 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <p id="msg" role="status" hidden></p>
 <div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
 <button id="play" class="go">播放這一句</button>
-<div class="g"><button id="loop" aria-pressed="false">重複播放</button><button id="slow" aria-pressed="false">慢速</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
+<div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="slow" aria-pressed="false">慢速</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <p id="s" hidden></p>
-<p class="sm" id="tip">第一次如果沒有聲音，請先點一下影片畫面，之後就能用下面的按鈕。</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。</p>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
 </main>
 <script>
 /* opened as …/#v=VIDEO&t=START&e=END&s=SENTENCE ; what follows # stays in this browser and is never sent to the web host */
-const $=i=>document.getElementById(i);let v='',t=0,e=0,P=null,ready=false,loop=false,free=false,rate=1,list=[],at=-1;
+const $=i=>document.getElementById(i);let v='',t=0,e=0,P=null,ready=false,loop=true,auto=true,free=false,rate=1,list=[],at=-1;
+const keep=(k,x)=>{try{localStorage.setItem('fx-'+k,x?1:0)}catch{}};try{loop=localStorage.getItem('fx-loop')!=='0';auto=localStorage.getItem('fx-auto')!=='0'}catch{}
+const marks=()=>{$('loop').setAttribute('aria-pressed',loop&&!free);$('auto').setAttribute('aria-pressed',auto)};
 const say=x=>{$('msg').textContent=x;$('msg').hidden=!x};
 function read(){
   const q=new URLSearchParams(location.hash.slice(1)),n=k=>Math.max(0,parseFloat(q.get(k))||0);
@@ -44,33 +47,36 @@ function read(){
   const s=(q.get('s')||'').slice(0,600);
   list=(q.get('l')||'').split('\n').map(x=>{const[a,b,...c]=x.split('|');return{t:+a,e:+b,s:c.join('|')}}).filter(x=>x.s&&x.t>=0&&x.e>x.t).slice(0,300);at=list.findIndex(x=>x.s===s&&x.t===t);if(at<0)list=[];
   text(s);
-  $('play').textContent=e?'播放這一句':'從這裡播放';$('loop').hidden=$('on').hidden=!e;
+  label();marks();$('loop').hidden=$('on').hidden=!e;
   $('yt').hidden=!v;$('yt').href='https://www.youtube.com/watch?v='+v+'&t='+Math.floor(t)+'s';
-  say(v?'':'網頁已經可以使用。請從「法西語學習」按跳播打開影片。');for(const i of['play','loop','slow','back','on','tip'])if(!v)$(i).hidden=true;else if(i!=='loop'&&i!=='on')$(i).hidden=false;
+  say(v?'':'網頁已經可以使用。請從「法西語學習」按跳播打開影片。');for(const i of['play','loop','auto','slow','back','on','tip'])if(!v)$(i).hidden=true;else if(i!=='loop'&&i!=='on')$(i).hidden=false;
 }
 function text(s){$('s').textContent=s;$('s').hidden=true;$('show').hidden=!s;$('show').textContent='顯示原句';
-  $('nav').hidden=list.length<2;$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;$('next').textContent=list.length>1?`下一句（${at+1}／${list.length}）`:'下一句'}
+  $('nav').hidden=list.length<2;$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;$('next').textContent=list.length>1?`下一句 ${at+1}/${list.length}`:'下一句'}
 function go(n){const x=list[at+n];if(!x)return;at+=n;t=x.t;e=x.e;free=false;text(x.s);from(t)}
-function from(x){if(!ready)return say('影片還在載入，請稍等一下。');say('');P.seekTo(x,true);P.setPlaybackRate(rate);P.playVideo()}
+const label=()=>$('play').textContent=ready&&P.getPlayerState?.()===1?'暫停':e?'播放這一句':'從這裡播放';
+let wait=0;
+function from(x){if(!ready)return say('影片還在載入，請稍等一下。');say('');marks();P.seekTo(x,true);P.setPlaybackRate(rate);P.playVideo();clearTimeout(wait);wait=setTimeout(()=>{if(![1,3].includes(P.getPlayerState?.()))say('手機要你先點一下，才能播放聲音。請點影片畫面或「播放這一句」。')},2500)}
 const ERR={2:'影片連結不正確。',5:'這個瀏覽器無法播放這支影片。',100:'影片已被移除或設為私人。',101:'這支影片的擁有者不允許在其他網頁播放，請按「YouTube」。',150:'這支影片的擁有者不允許在其他網頁播放，請按「YouTube」。',153:'YouTube 無法確認這個網頁的來源。請改用 Safari 或 Chrome 打開。'};
 function make(){
   if(P||!v||!window.YT?.Player)return;
   P=new YT.Player('p',{videoId:v,playerVars:{start:Math.floor(t),playsinline:1,rel:0,origin:location.origin},events:{
-    onReady(){ready=true;say('');from(t)},onError(x){say(ERR[x.data]||'影片無法播放（代碼 '+x.data+'）。')}}});
+    onReady(){ready=true;say('');if(auto)from(t)},onStateChange(){label();if(P.getPlayerState()===1)say('')},onError(x){say(ERR[x.data]||'影片無法播放（代碼 '+x.data+'）。')}}});
 }
 window.onYouTubeIframeAPIReady=make;
 setInterval(()=>{if(!ready||free||!e||P.getPlayerState?.()!==1)return;const n=P.getCurrentTime();if(n>=e&&n<e+2){if(loop)P.seekTo(t,true);else P.pauseVideo()}},150);
-$('play').onclick=()=>{free=!e;from(t)};
+$('play').onclick=()=>{if(ready&&P.getPlayerState()===1)return P.pauseVideo();free=!e;from(t)};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 /* only one of these pages at a time: a new one asks the older ones to stop and close */
 const me=Math.random();try{const c=new BroadcastChannel('fxplayer');c.onmessage=x=>{if(x.data!==me){if(ready)P.pauseVideo();window.close()}};if(location.hash)c.postMessage(me)}catch{}
 $('close').onclick=()=>{if(ready)P.pauseVideo();window.close();setTimeout(()=>say('這個瀏覽器不讓網頁自己關閉，請直接關掉這個分頁。'),400)};
 $('back').onclick=()=>{if(ready)from(Math.max(0,P.getCurrentTime()-3))};
-$('on').onclick=()=>{free=true;if(ready){say('');P.playVideo()}};
-$('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop);if(loop){free=false;from(t)}};
+$('on').onclick=()=>{free=true;marks();if(ready){say('');P.playVideo()}};
+$('loop').onclick=()=>{loop=!(loop&&!free);keep('loop',loop);if(loop&&free){free=false;from(t)}marks()};
+$('auto').onclick=()=>{auto=!auto;keep('auto',auto);marks()};
 $('slow').onclick=()=>{rate=rate===1?.75:1;$('slow').setAttribute('aria-pressed',rate!==1);if(ready)P.setPlaybackRate(rate)};
 $('show').onclick=()=>{const h=$('s').hidden;$('s').hidden=!h;$('show').textContent=h?'隱藏原句':'顯示原句'};
-addEventListener('hashchange',()=>{const old=v;read();if(!v)return;if(!P)return make();if(!ready)return;if(v!==old)P.loadVideoById({videoId:v,startSeconds:t});else from(t)});
+addEventListener('hashchange',()=>{const old=v;read();if(!v)return;if(!P)return make();if(!ready)return;if(v!==old)P[auto?'loadVideoById':'cueVideoById']({videoId:v,startSeconds:t});else if(auto)from(t);else{P.pauseVideo();P.seekTo(t,true)}});
 read();const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onerror=()=>say('連不上 YouTube，請檢查網路後重新整理。');document.head.append(j);
 </script>
 </body>
