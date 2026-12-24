@@ -20,7 +20,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #s{font-size:25px;line-height:1.45;font-weight:700;margin:0;overflow-wrap:anywhere}p{margin:0}#z{margin-top:8px;font-size:20px;color:var(--soft)}.sm{font-size:16px;color:var(--soft)}
 .subs #box{width:min(100%,calc(44vh*16/9));margin:auto}#bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;border-bottom:2px solid var(--line)}#bar button{padding:4px 6px;min-height:46px;font-size:17px}
-#cues{padding:8px 0 45vh}.cue{padding:12px 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;border-left:6px solid transparent;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cue small{color:var(--soft);font-size:15px;padding-top:5px}.cue b{font-weight:500;font-size:23px;line-height:1.45;overflow-wrap:anywhere}.cue i{grid-column:2;font-style:normal;color:var(--soft)}
+#cues{padding:8px 0 45vh}.cue{padding:12px 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;border-left:6px solid transparent;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cue small{color:var(--soft);font-size:15px;padding-top:5px;display:block}.cue .l{grid-row:1/span 2;display:grid;gap:6px;align-content:start;justify-items:start}.cue .add{min-height:40px;padding:2px 10px;font-size:15px;border-width:1.5px;border-radius:20px}.cue .add.got{background:var(--ink);color:var(--bg)}.cue b{font-weight:500;font-size:23px;line-height:1.45;overflow-wrap:anywhere}.cue i{grid-column:2;font-style:normal;color:var(--soft)}
 .cue.now{border-color:var(--ink);background:light-dark(#fff0b8,#24304a)}.cue.now b{font-weight:800}
 .hide .cue b,.hide .cue i{filter:blur(8px)}#cues:not(.zh) i{display:none}
 .w.on{--h:light-dark(#111,#fff);background:var(--h);color:light-dark(#fff,#111);box-shadow:0 0 0 4px var(--h)}.w.got{text-decoration:underline 3px;text-underline-offset:5px}
@@ -30,8 +30,8 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 </head>
 <body>
 <main>
-<div id="top"><div id="box"><div id="p"></div></div><div id="bar" hidden><button id="sp" class="go">播放</button><button id="sr">重聽這句</button><button id="sw">這句不熟</button><button id="ss" aria-pressed="false">慢速</button><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button></div></div>
-<div id="subs" hidden><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播。按住一個字可以加入不熟，按住後滑到另一個字就能選片語。</p><div id="cues"></div></div>
+<div id="top"><div id="box"><div id="p"></div></div><div id="bar" hidden><button id="sp" class="go">播放</button><button id="sr">重聽這句</button><button id="sw">整句不熟</button><button id="ss" aria-pressed="false">慢速</button><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button></div></div>
+<div id="subs" hidden><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。</p><div id="cues"></div></div>
 <div class="in" id="one">
 <p id="msg" role="status" hidden></p>
 <div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
@@ -39,7 +39,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="slow" aria-pressed="false">慢速</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 6 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 7 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -76,8 +76,8 @@ const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const spans=t=>{let o='',i=0;for(const m of t.matchAll(TOK)){o+=esc(t.slice(i,m.index))+'<span class="w">'+esc(m[0])+'</span>';i=m.index+m[0].length}return o+esc(t.slice(i))};
 function subsOff(){S=null;document.body.classList.remove('subs');$('subs').hidden=$('bar').hidden=true;$('one').hidden=false;$('bk').hidden=true}
 function subsOn(o){S=o;nowN=-1;L=o.x.split('\n').map(l=>{const[a,x,z]=l.split('\t');return{t:+a,x:x||'',z:z||''}}).filter(x=>x.t>=0);
-  document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;$('sz').hidden=!L.some(x=>x.z);
-  $('cues').lang=o.g;$('cues').innerHTML=L.map((x,n)=>`<div class="cue" data-n="${n}"><small>${clock(x.t)}</small><b>${spans(x.x)}</b>${x.z?`<i lang="zh-Hant">${esc(x.z)}</i>`:''}</div>`).join('');
+  document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;zhUi(L.some(x=>x.z)&&(()=>{try{return localStorage.getItem('fx-zh')!=='0'}catch{return true}})());
+  $('cues').lang=o.g;$('cues').innerHTML=L.map((x,n)=>`<div class="cue" data-n="${n}"><div class="l"><small>${clock(x.t)}</small><button class="add" data-a="${n}" aria-label="整句加入不熟">＋整句</button></div><b>${spans(x.x)}</b>${x.z?`<i lang="zh-Hant">${esc(x.z)}</i>`:''}</div>`).join('');
   try{bag=JSON.parse(localStorage.getItem('fx-bag-'+o.i)||'[]')}catch{bag=[]}bagUi();cueUi()}
 const cueEl=n=>$('cues').children[n];
 function cueUi(){$('sp').textContent=ready&&P.getPlayerState?.()===1?'暫停':'播放';if(!S||!ready)return;const n=P.getCurrentTime?.()||0;let k=-1;while(k+1<L.length&&L[k+1].t<=n+.25)k++;if(k===nowN)return;
@@ -88,7 +88,7 @@ const play=x=>{free=true;if(x!=null&&ready){still=0;from(x)}else if(ready){say('
 $('sp').onclick=()=>{if(ready&&P.getPlayerState()===1)P.pauseVideo();else play()};
 $('sr').onclick=()=>{if(L[nowN])play(L[nowN].t)};
 $('ss').onclick=()=>{$('slow').click();$('ss').setAttribute('aria-pressed',rate!==1)};
-$('sh').onclick=()=>$('sh').setAttribute('aria-pressed',$('cues').classList.toggle('hide'));$('sz').onclick=()=>$('sz').setAttribute('aria-pressed',$('cues').classList.toggle('zh'));
+$('sh').onclick=()=>$('sh').setAttribute('aria-pressed',$('cues').classList.toggle('hide'));const zhUi=x=>{$('cues').classList.toggle('zh',x);$('sz').setAttribute('aria-pressed',x)};$('sz').onclick=()=>{const x=!$('cues').classList.contains('zh');if(x&&!L.some(y=>y.z))return pop('還沒有中文。請回 app 按「準備中文字幕」，再重新打開影片。');zhUi(x);keep('zh',x)};
 $('whole').onclick=()=>{const o=stored();if(o){free=true;subsOn(o)}};
 $('sw').onclick=()=>{const n=Math.max(0,nowN);add(n+'s',L[n].x)};
 let hush=0;function pop(x){$('say2').textContent=x;$('say2').hidden=false;$('say2').style.bottom=$('bk').hidden?'20px':$('bk').offsetHeight+12+'px';clearTimeout(hush);hush=setTimeout(()=>$('say2').hidden=true,3500)}
@@ -99,7 +99,7 @@ async function add(c,t){if(bag.some(x=>x.c===c))return pop('這個已經選過�
   if(await ask(code([x]))){bag=bag.filter(y=>y!==x);bagUi();pop('已加入不熟：'+t)}}
 function bagUi(){if(!S)return;try{localStorage.setItem('fx-bag-'+S.i,JSON.stringify(bag))}catch{}$('bk').hidden=!bag.length;$('bt').textContent=`已選 ${bag.length} 項 ${$('bm').hidden?'▴':'▾'}`;
   $('bl').innerHTML=bag.map((x,i)=>`<button data-x="${i}" aria-label="拿掉 ${esc(x.t)}">${esc(x.t.length>40?x.t.slice(0,40)+'…':x.t)} ✕</button>`).join('');if(bag.length)$('bgo').href=APP+'#'+code(bag);
-  document.querySelectorAll('.w.got').forEach(e=>e.classList.remove('got'));for(const x of bag){const m=x.c.match(/^(\d+)(?:s|x(\d+)x(\d+))$/);if(!m)continue;const w=[...(cueEl(+m[1])?.querySelectorAll('.w')||[])];w.forEach((e,i)=>{if(m[2]==null||i>=+m[2]&&i<=+m[3])e.classList.add('got')})}}
+  document.querySelectorAll('.got').forEach(e=>e.classList.remove('got'));for(const x of bag){const m=x.c.match(/^(\d+)(?:s|x(\d+)x(\d+))$/);if(!m)continue;if(m[2]==null)cueEl(+m[1])?.querySelector('.add').classList.add('got');const w=[...(cueEl(+m[1])?.querySelectorAll('.w')||[])];w.forEach((e,i)=>{if(m[2]==null||i>=+m[2]&&i<=+m[3])e.classList.add('got')})}}
 $('bt').onclick=()=>{const h=$('bm').hidden;$('bm').hidden=!h;$('bt').setAttribute('aria-expanded',h);bagUi()};
 $('bl').onclick=e=>{const b=e.target.closest('[data-x]');if(b){bag.splice(+b.dataset.x,1);bagUi()}};
 $('bgo').onclick=()=>{const sent=bag;setTimeout(()=>{bag=[];bagUi();pop('已送出。app 沒有收到的話，按這裡重選。');$('say2').onclick=()=>{bag=sent;bagUi();$('say2').hidden=true;$('say2').onclick=null}},600)};
@@ -110,9 +110,9 @@ $('cues').addEventListener('pointerdown',e=>{drop();eaten=0;const w=e.target.clo
 document.addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10)drop();if(pick){const w=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.w');if(w&&pick.c.contains(w)){const j=ws(pick.c).indexOf(w);pick.a=Math.min(pick.i,j);pick.b=Math.max(pick.i,j);paint(pick)}}});
 document.addEventListener('touchmove',e=>{if(pick&&e.cancelable)e.preventDefault()},{passive:false});addEventListener('scroll',drop,{passive:true});
 for(const n of['pointerup','pointercancel'])document.addEventListener(n,()=>{drop();if(eaten)eaten=Date.now()+250;if(!pick)return;const p=pick;pick=null;const l=ws(p.c);l.forEach(e=>e.classList.remove('on'));if(n==='pointercancel')return;
-  if(p.b-p.a>11)return pop('選得太長了，請選 12 個字以內，或按「這句不熟」。');const g=document.createRange();g.setStart(l[p.a].firstChild,0);g.setEnd(l[p.b].firstChild,l[p.b].textContent.length);add(p.c.dataset.n+'x'+p.a+'x'+p.b,g.toString())});
+  if(p.b-p.a>11)return pop('選得太長了，請選 12 個字以內，或按「＋整句」。');const g=document.createRange();g.setStart(l[p.a].firstChild,0);g.setEnd(l[p.b].firstChild,l[p.b].textContent.length);add(p.c.dataset.n+'x'+p.a+'x'+p.b,g.toString())});
 $('cues').addEventListener('contextmenu',e=>e.preventDefault());
-$('cues').addEventListener('click',e=>{if(eaten&&Date.now()<eaten){eaten=0;return}const c=e.target.closest('.cue');if(c)play(L[+c.dataset.n].t)});
+$('cues').addEventListener('click',e=>{if(eaten&&Date.now()<eaten){eaten=0;return}const a=e.target.closest('.add');if(a){const n=+a.dataset.a;if(ready)P.pauseVideo();return add(n+'s',L[n].x)}const c=e.target.closest('.cue');if(c)play(L[+c.dataset.n].t)});
 function text(s,z=''){$('s').textContent=s;$('z').textContent=z;$('both').hidden=true;$('show').hidden=!s;$('show').textContent=z?'顯示原句和翻譯':'顯示原句';
   $('nav').hidden=list.length<2;$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;$('next').textContent=list.length>1?`下一句 ${at+1}/${list.length}`:'下一句'}
 function go(n){const x=list[at+n];if(!x)return;at+=n;t=x.t;e=x.e;free=false;text(x.s,x.z);from(t)}
