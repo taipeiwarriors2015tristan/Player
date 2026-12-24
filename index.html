@@ -30,8 +30,8 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 </head>
 <body>
 <main>
-<div id="top"><div id="box"><div id="p"></div></div><div id="bar" hidden><button id="sp" class="go">播放</button><button id="sr">重聽這句</button><button id="sw">整句不熟</button><button id="ss" aria-pressed="false">慢速</button><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button></div></div>
-<div id="subs" hidden><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 11 版）</p><div id="cues"></div></div>
+<div id="top"><div id="box"><div id="p"></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><button id="ss" aria-pressed="false">慢速</button><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button></div></div>
+<div id="subs" hidden><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，點影片可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 12 版）</p><div id="cues"></div></div>
 <div class="in" id="one">
 <p id="msg" role="status" hidden></p>
 <div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
@@ -39,7 +39,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="slow" aria-pressed="false">慢速</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 11 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 12 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -89,7 +89,7 @@ const spans=t=>{let o='',i=0;for(const m of t.matchAll(TOK)){o+=esc(t.slice(i,m.
 function subsOff(){S=pend=null;document.body.classList.remove('subs');$('subs').hidden=$('bar').hidden=true;$('one').hidden=false;$('bk').hidden=true}
 let pend=null,stage='';
 function soon(o,m){pend={o,m};document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;$('cues').textContent='';
-  if(ready)return arrive();say('影片載入中，字幕接著就會出現…');setTimeout(()=>{if(pend&&!ready){arrive();say('影片載入太久（'+(stage||'等待 YouTube')+'）。字幕先放出來，請按「重新載入」再試。');$('sp').textContent='重新載入'}},14000)}
+  if(ready)return arrive();say('影片載入中，字幕接著就會出現…');setTimeout(()=>{if(pend&&!ready){arrive();say('影片載入太久（'+(stage||'等待 YouTube')+'）。字幕先放出來，請按「重新載入」再試。');$('sp').hidden=false}},14000)}
 function arrive(){const p=pend;pend=null;if(p){subsOn(p.o);if(p.m)more(p.m)}}
 function subsOn(o){S=o;nowN=-1;L=o.x.split('\n').map(l=>{const[a,x,z]=l.split('\t');return{t:+a,x:x||'',z:z||''}}).filter(x=>x.t>=0);
   document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;zhUi(L.some(x=>x.z)&&(()=>{try{return localStorage.getItem('fx-zh')!=='0'}catch{return true}})());
@@ -99,17 +99,15 @@ function subsOn(o){S=o;nowN=-1;L=o.x.split('\n').map(l=>{const[a,x,z]=l.split('\
     $('cues').insertAdjacentHTML('beforeend',h);if(k<L.length)setTimeout(put,30);else{bagUi();$('cues').querySelectorAll('.now').forEach(e=>e.classList.remove('now'));nowN=-1;cueUi()}};put();
   try{bag=JSON.parse(localStorage.getItem('fx-bag-'+o.i)||'[]')}catch{bag=[]}bagUi();cueUi()}
 const cueEl=n=>$('cues').children[n];
-function cueUi(){if(ready||$('sp').textContent!=='重新載入')$('sp').textContent=ready&&P.getPlayerState?.()===1?'暫停':'播放';if(!S||!ready)return;const n=P.getCurrentTime?.()||0;let k=-1;while(k+1<L.length&&L[k+1].t<=n+.25)k++;if(k===nowN)return;
+function cueUi(){if(ready)$('sp').hidden=true;if(!S||!ready)return;const n=P.getCurrentTime?.()||0;let k=-1;while(k+1<L.length&&L[k+1].t<=n+.25)k++;if(k===nowN)return;
   cueEl(nowN)?.classList.remove('now');nowN=k;const el=cueEl(k);if(!el)return;el.classList.add('now');if(Date.now()>still&&!pick){const go=()=>{const d=el.getBoundingClientRect().top-$('top').getBoundingClientRect().bottom-6,far=Math.abs(d)>1500;if(Math.abs(d)>2)scrollTo({top:scrollY+d,behavior:far?'auto':'smooth'});return far};if(go())for(const w of[150,500])setTimeout(()=>{if(nowN===k&&Date.now()>still)go()},w)}}
 setInterval(()=>{if(S)cueUi()},200);
 for(const n of['touchmove','wheel'])addEventListener(n,()=>{still=Date.now()+5000},{passive:true});
 const play=x=>{free=true;if(x!=null&&ready){still=0;from(x)}else if(ready){say('');P.setPlaybackRate(rate);P.playVideo()}else say('影片還在載入，請稍等一下。')};
-$('sp').onclick=()=>{if(!ready&&$('sp').textContent==='重新載入')return location.reload();if(ready&&P.getPlayerState()===1)P.pauseVideo();else play()};
-$('sr').onclick=()=>{if(L[nowN])play(L[nowN].t)};
+$('sp').onclick=()=>location.reload();
 $('ss').onclick=()=>{$('slow').click();$('ss').setAttribute('aria-pressed',rate!==1)};
 $('sh').onclick=()=>$('sh').setAttribute('aria-pressed',$('cues').classList.toggle('hide'));const zhUi=x=>{$('cues').classList.toggle('zh',x);$('sz').setAttribute('aria-pressed',x)};$('sz').onclick=()=>{const x=!$('cues').classList.contains('zh');if(x&&!L.some(y=>y.z))return pop('還沒有中文。請回 app 按「準備中文字幕」，再重新打開影片。');zhUi(x);keep('zh',x)};
 $('whole').onclick=()=>{const o=stored();if(o){free=true;subsOn(o)}};
-$('sw').onclick=()=>{const n=Math.max(0,nowN);add(n+'s',L[n].x)};
 let hush=0;function pop(x){$('say2').textContent=x;$('say2').hidden=false;$('say2').style.bottom=$('bk').hidden?'20px':$('bk').offsetHeight+12+'px';clearTimeout(hush);hush=setTimeout(()=>$('say2').hidden=true,3500)}
 /* straight into the app when it opened this page and still listens; otherwise kept here until sent back */
 const code=l=>'add-'+S.i+'-'+l.map(x=>x.c).join('-')+'-n'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);
@@ -141,7 +139,7 @@ function from(x){if(!ready)return say('影片還在載入，請稍等一下。')
 const ERR={2:'影片連結不正確。',5:'這個瀏覽器無法播放這支影片。',100:'影片已被移除或設為私人。',101:'這支影片的擁有者不允許在其他網頁播放，請按「YouTube」。',150:'這支影片的擁有者不允許在其他網頁播放，請按「YouTube」。',153:'YouTube 無法確認這個網頁的來源。請改用 Safari 或 Chrome 打開。'};
 function make(){
   if(away||P||!v||!window.YT?.Player)return;
-  setTimeout(()=>{if(!ready&&!S&&!pend){say('影片載入太久。請檢查網路，再按「重新載入」。');$('sp').textContent=$('play').textContent='重新載入'}},12000);
+  setTimeout(()=>{if(!ready&&!S&&!pend){say('影片載入太久。請檢查網路，再按「重新載入」。');$('play').textContent='重新載入'}},12000);
   stage='播放器沒有回應';P=new YT.Player('p',{videoId:v,playerVars:{widget_referrer:location.origin+location.pathname,start:Math.floor(t),playsinline:1,rel:0,origin:location.origin},events:{
     onReady(){ready=true;stage='';say('');const sub=S||pend;if(auto||sub)from(t);if(pend)setTimeout(arrive,300)},onStateChange(){label();if(S)cueUi();if(P.getPlayerState()===1)say('')},onError(x){clearTimeout(wait);bad=true;say(ERR[x.data]||'影片無法播放（代碼 '+x.data+'）。')}}});
 }
