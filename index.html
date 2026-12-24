@@ -18,7 +18,7 @@ button,a.b{font:inherit;font-weight:700;min-height:50px;padding:8px 18px;border:
 .go,[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid light-dark(#1746a2,#a4c0ff);outline-offset:3px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#s{font-size:25px;line-height:1.45;font-weight:700;margin:0;overflow-wrap:anywhere}p{margin:0}.sm{font-size:16px;color:var(--soft)}
+#s{font-size:25px;line-height:1.45;font-weight:700;margin:0;overflow-wrap:anywhere}p{margin:0}#z{margin-top:8px;font-size:20px;color:var(--soft)}.sm{font-size:16px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -30,8 +30,8 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <button id="play" class="go">播放這一句</button>
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="slow" aria-pressed="false">慢速</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
-<p id="s" hidden></p>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 4 版）</p>
+<div id="both" hidden><p id="s"></p><p id="z"></p></div>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 5 版）</p>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
 </main>
@@ -45,15 +45,16 @@ function read(){
   const q=new URLSearchParams(location.hash.slice(1)),n=k=>Math.max(0,parseFloat(q.get(k))||0);
   v=/^[\w-]{11}$/.test(q.get('v')||'')?q.get('v'):'';t=n('t');e=n('e');if(e<=t)e=0;free=!e;
   const s=(q.get('s')||'').slice(0,600);
-  list=(q.get('l')||'').split('\n').map(x=>{const[a,b,...c]=x.split('|');return{t:+a,e:+b,s:c.join('|')}}).filter(x=>x.s&&x.t>=0&&x.e>x.t).slice(0,300);at=list.findIndex(x=>x.s===s&&x.t===t);if(at<0)list=[];
-  text(s);
+  let raw='';try{raw=new TextDecoder().decode(Uint8Array.from(atob((q.get('d')||'').replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))}catch{}
+  list=raw.split('\n').map(x=>{const[a,b,s,z]=x.split('\t');return{t:+a,e:+b,s:s||'',z:z||''}}).filter(x=>x.s&&x.t>=0&&x.e>x.t).slice(0,300);at=list.findIndex(x=>x.s===s&&x.t===t);if(at<0)list=[];
+  text(s,(q.get('z')||'').slice(0,400));
   label();marks();$('loop').hidden=$('on').hidden=!e;
   $('yt').hidden=!v;$('yt').href='https://www.youtube.com/watch?v='+v+'&t='+Math.floor(t)+'s';
   say(v?'':'網頁已經可以使用。請從「法西語學習」按跳播打開影片。');for(const i of['play','loop','auto','slow','back','on','tip'])if(!v)$(i).hidden=true;else if(i!=='loop'&&i!=='on')$(i).hidden=false;
 }
-function text(s){$('s').textContent=s;$('s').hidden=true;$('show').hidden=!s;$('show').textContent='顯示原句';
+function text(s,z=''){$('s').textContent=s;$('z').textContent=z;$('both').hidden=true;$('show').hidden=!s;$('show').textContent=z?'顯示原句和翻譯':'顯示原句';
   $('nav').hidden=list.length<2;$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;$('next').textContent=list.length>1?`下一句 ${at+1}/${list.length}`:'下一句'}
-function go(n){const x=list[at+n];if(!x)return;at+=n;t=x.t;e=x.e;free=false;text(x.s);from(t)}
+function go(n){const x=list[at+n];if(!x)return;at+=n;t=x.t;e=x.e;free=false;text(x.s,x.z);from(t)}
 const label=()=>$('play').textContent=ready&&P.getPlayerState?.()===1?'暫停':e?'播放這一句':'從這裡播放';
 let wait=0;
 function from(x){if(!ready)return say('影片還在載入，請稍等一下。');say('');marks();back=e?Date.now():0;P.seekTo(x,true);P.setPlaybackRate(rate);P.playVideo();clearTimeout(wait);wait=setTimeout(()=>{if(![1,3].includes(P.getPlayerState?.()))say('手機要你先點一下，才能播放聲音。請點影片畫面或「播放這一句」。')},2500)}
@@ -85,7 +86,7 @@ $('on').onclick=()=>{free=true;marks();if(ready){say('');P.playVideo()}};
 $('loop').onclick=()=>{loop=!(loop&&!free);keep('loop',loop);if(loop&&free){free=false;from(t)}marks()};
 $('auto').onclick=()=>{auto=!auto;keep('auto',auto);marks()};
 $('slow').onclick=()=>{rate=rate===1?.75:1;$('slow').setAttribute('aria-pressed',rate!==1);if(ready)P.setPlaybackRate(rate)};
-$('show').onclick=()=>{const h=$('s').hidden;$('s').hidden=!h;$('show').textContent=h?'隱藏原句':'顯示原句'};
+$('show').onclick=()=>{const h=$('both').hidden,n=$('z').textContent?'原句和翻譯':'原句';$('both').hidden=!h;$('show').textContent=(h?'隱藏':'顯示')+n};
 addEventListener('hashchange',()=>{const old=v;read();if(!v)return;if(!P)return make();if(!ready)return;if(v!==old)P[auto?'loadVideoById':'cueVideoById']({videoId:v,startSeconds:t});else if(auto)from(t);else{P.pauseVideo();P.seekTo(t,true)}});
 read();const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onerror=()=>say('連不上 YouTube，請檢查網路後重新整理。');document.head.append(j);
 </script>
