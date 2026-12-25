@@ -37,7 +37,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div id="top"><div id="box"><div id="p"></div><div id="pod" hidden><p id="pt"></p><audio id="au" controls preload="metadata"></audio><div class="g" id="pr"><button id="px">更換音檔</button><button id="po" aria-pressed="false">字幕對不上</button></div></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><div class="g3" role="group" aria-label="播放速度" style="grid-column:1/-1"><button data-rate="0.75" aria-pressed="false">慢速</button><button data-rate="1" aria-pressed="true">正常</button><button data-rate="1.5" aria-pressed="false">1.5 倍</button></div><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button></div></div>
 <div id="src" hidden><label for="q">這一集的聲音</label><input id="q" type="search" enterkeyhint="search" placeholder="單集名稱、Apple Podcasts 連結或音檔網址" autocomplete="off"><button id="qg" class="go">尋找</button><p id="qm" class="sm" role="status">輸入節目和單集名稱，按「尋找」，再從清單選這一集。也可以貼上 Apple Podcasts 連結或音檔網址。</p><div id="hits"></div><label for="af">或選擇手機裡的音檔</label><input id="af" type="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav"></div>
 <div id="lm" hidden><p id="lmsg" role="status" hidden style="margin-bottom:12px"></p><div id="lmb"></div></div>
-<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習：每次一小段</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 16 版）</p><div id="cues"></div></div>
+<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習：每次一小段</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 17 版）</p><div id="cues"></div></div>
 <div class="in" id="one">
 <p id="msg" role="status" hidden></p>
 <div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
@@ -46,7 +46,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 16 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 17 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -218,9 +218,9 @@ function lmUi(m=''){const k=lm.k,u=lm.u?.[k===4?lm.sh[lm.n]:lm.n],end=L[L.length
   else if(k===7)h=`<h2>這一段練完了</h2><p>${lm.r1&&lm.r2?`第一遍聽懂：<strong>${RT[lm.r1]}</strong><br>最後一遍：<strong>${RT[lm.r2]}</strong>`:`最後一遍聽懂：<strong>${RT[lm.r2]||'—'}</strong>`}</p><p class="sm">明天不看字幕，再聽一次同一段，會記得更牢。</p>${S.u?`<a class="b go" id="lgo" target="_blank" href="${lmCode()}">回 app，算一次練習</a>`:Bt('copy','複製，回 app 算一次練習','go')}<div class="g">${lm.e<L.length?Bt('more','再練下一段'):''}${Bt('quit','改看完整字幕')}</div>`;
   else{h=`<div class="lt"><span>${lm.rev?'複習':`${k}／6`}</span>${Bt('quit','結束')}</div><div class="lb"><i style="width:${lm.rev?100:k/6*100}%"></i></div><h2>${LN[k]}</h2>`;
     if(k===1||k===5||k===6)h+=`<p>${k===1?'不用每個字都聽懂。想一想：是誰、在哪裡、發生什麼事？':k===5?'聽不清楚沒關係，讓耳朵先習慣快的。接著聽正常速度，會覺得清楚很多。':'不看字幕，看看比第一遍多聽懂多少。'}</p>${Bt('seg',`${m==='on'?'從頭播':'播放'} ${clock(L[lm.s].t)}–${clock(segE())}`,m==='end'?'':'go')}${k===5?Bt('next','下一步',m==='end'?'go':''):`<p>聽完後，你聽懂多少？</p><div class="g3">${[1,2,3].map(n=>Bt('r'+n,RT[n],m==='end'?'go':'')).join('')}</div>`}`;
-    if(k===2)h+=`<p>第 ${lm.n+1} 句，共 ${lm.u.length} 句</p><div class="g">${Bt('u','再聽一次')}${Bt('us','慢速再聽')}</div><div class="g">${Bt('no','沒聽懂')}${Bt('yes','聽懂了','go')}</div>${lm.n?Bt('prev','上一句'):''}`;
+    if(k===2)h+=`<p>第 ${lm.n+1} 句，共 ${lm.u.length} 句</p><p class="sm">再聽一次：</p><div class="g3">${Bt('us','慢速')}${Bt('u','正常')}${Bt('uf','1.5 倍')}</div><div class="g">${Bt('no','沒聽懂')}${Bt('yes','聽懂了','go')}</div>${lm.n?Bt('prev','上一句'):''}`;
     if(k===3)h+=`<p>${lm.b.length?`下面是你沒聽懂的 ${lm.b.length} 句。點一句就播放，按住字可以加入不熟。`:'每一句都聽懂了！下面是整段字幕，可以快速看一遍。'}</p><p class="sm">字都認識卻沒聽出來，多半是連音或唸得快，這種最值得按「＋整句」。</p><div class="g">${lm.b.length?Bt('all',lm.all?'只看沒聽懂的':'看整段'):''}<button data-l="slow" aria-pressed="${!!lm.sl}">慢速</button></div>${Bt('next','下一步','go')}`;
-    if(k===4)h+=`<p>第 ${lm.n+1} 句，共 ${lm.sh.length} 句</p><p class="lx" lang="${S.g}">${ut.map(x=>esc(x.x)).join(' ')}</p><p class="sm">${ut.map(x=>esc(x.z)).join('')}</p><p role="status"><strong>${m==='you'?'換你唸，模仿語調和連音':'先聽，聲音停了就跟著唸'}</strong></p><div class="g">${Bt('u','再聽一次',m==='you'?'':'go')}${Bt('us','慢速')}</div>${Bt('nx',lm.n+1<lm.sh.length?'下一句':'下一步',m==='you'?'go':'')}`}
+    if(k===4)h+=`<p>第 ${lm.n+1} 句，共 ${lm.sh.length} 句</p><p class="lx" lang="${S.g}">${ut.map(x=>esc(x.x)).join(' ')}</p><p class="sm">${ut.map(x=>esc(x.z)).join('')}</p><p role="status"><strong>${m==='you'?'換你唸，模仿語調和連音':'先聽，聲音停了就跟著唸'}</strong></p><p class="sm">再聽一次：</p><div class="g3">${Bt('us','慢速')}${Bt('u','正常')}${Bt('uf','1.5 倍')}</div>${Bt('nx',lm.n+1<lm.sh.length?'下一句':'下一步',m==='you'?'go':'')}`}
   $('lmb').innerHTML=h}
 function lmCues(){const on=new Set();for(const[i,u]of lm.u.entries())if(!lm.b.length||lm.all||lm.b.includes(i))for(let n=u.a;n<=u.b;n++)on.add(n);[...$('cues').children].forEach((e,n)=>e.classList.toggle('in1',on.has(n)));zhUi(L.some(x=>x.z))}
 const lmCode=()=>APP+S.u+'#'+lmRaw(),lmRaw=()=>`lis-${S.i}-${Math.round(lm.d)}-n${lm.id??=Date.now().toString(36)}`+(bag.length?'-'+code(bag):'');
@@ -235,7 +235,7 @@ $('lmb').addEventListener('click',async ev=>{const b=ev.target.closest('[data-l]
   if(c==='rev'){lm.rev=true;lm.id=null;lm.r1=lm.r2=0;lmSeg(Math.min(lineAt(lm.p),L.length-1),lm.len);lmGo(6);return lmPlaySeg()}
   if(c==='seg')return lmPlaySeg();
   if(/^r\d$/.test(c)){lm[k===1?'r1':'r2']=+c[1];lmGo(k===1?2:7);if(k===1)lmU(1);return}
-  if(c==='u')return lmU(1);if(c==='us')return lmU(.75);
+  if(c==='u')return lmU(1);if(c==='us')return lmU(.75);if(c==='uf')return lmU(1.5);
   if(c==='prev'){lm.n--;lm.b=lm.b.filter(i=>i!==lm.n);lmUi();return lmU(1)}
   if(c==='yes'||c==='no'){if(c==='no'&&!lm.b.includes(lm.n))lm.b.push(lm.n);if(lm.n+1<lm.u.length){halt();lm.n++;lsave();lmUi();return lmU(1)}return lmGo(3)}
   if(c==='all'){lm.all=!lm.all;return lmUi()}if(c==='slow'){lm.sl=!lm.sl;return lmUi()}
