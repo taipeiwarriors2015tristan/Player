@@ -28,7 +28,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 .w.on{--h:light-dark(#111,#fff);background:var(--h);color:light-dark(#fff,#111);box-shadow:0 0 0 4px var(--h)}.w.got{text-decoration:underline 3px;text-underline-offset:5px}
 #bk{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;gap:10px;z-index:3}#bk button,#bk a{border-color:currentColor;color:inherit}#bl{display:flex;flex-wrap:wrap;gap:8px;max-height:24vh;overflow:auto}#bl button{min-height:44px;padding:2px 14px;font-size:17px}
 #say2{position:fixed;inset:auto 16px 20px;max-width:560px;margin:auto;padding:14px 18px;border-radius:14px;background:var(--ink);color:var(--bg);z-index:4}
-#lm{padding:16px 20px 40px}#lmb{display:grid;gap:14px}#lm h2{margin:0;font-size:25px;line-height:1.3}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g3 button{padding:6px 4px}.big{min-height:104px!important;font-size:24px!important}#lm h3{margin:14px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:20px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.g4 button{padding:4px 2px;font-size:17px}.sg{display:grid;gap:8px}.sg button{display:flex;justify-content:space-between;align-items:center;gap:10px;border-width:1.5px}.sg span{font-weight:500}.sg .d1,.sg .d2{color:light-dark(#b01826,#ff9aa4)}.sg .d3,.sg .d4{color:var(--soft);font-weight:500}.lt{display:flex;justify-content:space-between;align-items:center;font-weight:700}.lt button{min-height:44px;padding:4px 16px}.lb{height:6px;border-radius:3px;background:var(--line)}.lb i{display:block;height:100%;border-radius:3px;background:var(--ink)}.lx{font-size:25px;line-height:1.45;font-weight:700;overflow-wrap:anywhere}
+#lm{padding:16px 20px 40px}#lmb{display:grid;gap:14px}#lm h2{margin:0;font-size:25px;line-height:1.3}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g3 button{padding:6px 4px}.big{min-height:104px!important;font-size:24px!important}#lm h3{margin:14px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:20px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.g4 button{padding:4px 2px;font-size:17px}.sg{display:grid;gap:8px}.sg>div{display:grid;grid-template-columns:1fr 112px;gap:8px}.sg button{padding:6px 10px}.sg select{font:inherit;font-size:17px;min-height:50px;padding:4px 8px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--soft)}.sg .d1,.sg .d2{color:light-dark(#b01826,#ff9aa4);font-weight:700}.sg .d3,.sg .d4{color:var(--ink)}.lt{display:flex;justify-content:space-between;align-items:center;font-weight:700}.lt button{min-height:44px;padding:4px 16px}.lb{height:6px;border-radius:3px;background:var(--line)}.lb i{display:block;height:100%;border-radius:3px;background:var(--ink)}.lx{font-size:25px;line-height:1.45;font-weight:700;overflow-wrap:anywhere}
 .lm #lmo{display:none!important}.lm #bar,.lm #subs>p.sm,.lm:not(.lmt) #subs,.lm #cues .cue:not(.in1){display:none}.lm #cues{padding-top:0}.lmt #lm{padding-bottom:10px}
 </style>
 </head>
@@ -37,7 +37,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div id="top"><div id="box"><div id="p"></div><div id="pod" hidden><p id="pt"></p><audio id="au" controls preload="metadata"></audio><div class="g" id="pr"><button id="px">更換音檔</button><button id="po" aria-pressed="false">字幕對不上</button></div></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><div class="g3" role="group" aria-label="播放速度" style="grid-column:1/-1"><button data-rate="0.75" aria-pressed="false">慢速</button><button data-rate="1" aria-pressed="true">正常</button><button data-rate="1.5" aria-pressed="false">1.5 倍</button></div><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button><button id="sm" class="go">沒聽懂</button></div></div>
 <div id="src" hidden><label for="q">這一集的聲音</label><input id="q" type="search" enterkeyhint="search" placeholder="單集名稱、Apple Podcasts 連結或音檔網址" autocomplete="off"><button id="qg" class="go">尋找</button><p id="qm" class="sm" role="status">輸入節目和單集名稱，按「尋找」，再從清單選這一集。也可以貼上 Apple Podcasts 連結或音檔網址。</p><div id="hits"></div><label for="af">或選擇手機裡的音檔</label><input id="af" type="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav"></div>
 <div id="lm" hidden><p id="lmsg" role="status" hidden style="margin-bottom:12px"></p><div id="lmb"></div></div>
-<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 23 版）</p><div id="cues"></div></div>
+<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 24 版）</p><div id="cues"></div></div>
 <div class="in" id="one">
 <p id="msg" role="status" hidden></p>
 <div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
@@ -46,7 +46,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 23 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 24 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -63,7 +63,7 @@ async function read(){
   const q=new URLSearchParams(location.hash.slice(1)),n=k=>Math.max(0,parseFloat(q.get(k))||0);
   pod=/^v[a-z0-9]+$/.test(q.get('p')||'')?{i:q.get('p'),n:(q.get('n')||'').slice(0,200),a:(q.get('a')||'').slice(0,1500),g:/^[a-z]{2}$/.test(q.get('g')||'')?q.get('g'):'fr'}:null;
   v=pod?'pod_'+pod.i:/^[\w-]{11}$/.test(q.get('v')||'')?q.get('v'):'';const key=pod?'p='+pod.i+'&n='+encodeURIComponent(pod.n)+'&a='+encodeURIComponent(pod.a):'v='+v;podUi();t=n('t');e=n('e');if(e<=t)e=0;free=!e;
-  if(lm)lmOff();lis=/^[1-4]$/.test(q.get('l')||'')?q.get('l'):'';if(v&&/^\d+(x\d+)*$/.test(q.get('k')||'')&&mem('mk-'+v)==null)mem('mk-'+v,JSON.stringify(q.get('k').split('x').map(Number)));
+  if(lm)lmOff();want0=/^\d+$/.test(q.get('at')||'')?+q.get('at'):-1;lis=/^[1-4]$/.test(q.get('l')||'')?q.get('l'):'';if(v&&/^\d+(x\d+)*$/.test(q.get('k')||'')&&mem('mk-'+v)==null)mem('mk-'+v,JSON.stringify(q.get('k').split('x').map(Number)));
   if(v&&/^\d+x\d+x[1-4]x\d+(z\d+x\d+x[1-4]x\d+)*$/.test(q.get('sg')||'')){const l=sgGet();for(const x of q.get('sg').split('z').map(y=>y.split('x').map(Number))){const o=l.findIndex(y=>y[0]===x[0]);if(o<0)l.push(x);else if(x[3]>l[o][3])l[o]=x}sgSet(l)}subsOff();const s=(q.get('s')||'').slice(0,600);
   let raw='';try{raw=new TextDecoder().decode(Uint8Array.from(atob((q.get('d')||'').replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))}catch{}
   list=raw.split('\n').map(x=>{const[a,b,s,z]=x.split('\t');return{t:+a,e:+b,s:s||'',z:z||''}}).filter(x=>x.s&&x.t>=0&&x.e>x.t).slice(0,300);at=list.findIndex(x=>x.s===s&&x.t===t);if(at<0)list=[];
@@ -73,10 +73,10 @@ async function read(){
   say(v?'':'網頁已經可以使用。請從「外語學習」打開影片或 podcast。');for(const i of['play','loop','auto','spd','back','on','tip'])if(!v)$(i).hidden=true;else if(i!=='loop'&&i!=='on')$(i).hidden=false;
   const c=q.get('c'),id=q.get('i')||'';if(v&&c&&/^v[a-z0-9]+$/.test(id)){free=true;const u=/^[A-Za-z0-9]{22}$|^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(q.get('u')||'')?q.get('u'):'',g=/^[a-z]{2}$/.test(q.get('g')||'')?q.get('g'):'fr';
     /* the subtitles must leave the address before YouTube's player starts: it passes the whole address on, and a long one is refused */
-    history.replaceState(null,'',location.pathname+location.search+`#${key}&i=${id}&g=${g}&m=1${lis?'&l='+lis:''}`);
+    history.replaceState(null,'',location.pathname+location.search+`#${key}&i=${id}&g=${g}&m=1${lis?'&l='+lis:''}${want0>=0?'&at='+want0:''}`);
     const x=await unpack(c);
     /* then open the page afresh at its short address, with the subtitles waiting in this browser: a phone that opened a very long address may never load the player */
-    if(x&&!pod&&c.length>3000){save({i:id,g,x,u});if(stored()?.x===x&&!/[?&]s=/.test(location.search)){away=true;location.replace(location.pathname+'?s='+Date.now().toString(36)+`#${key}&i=${id}&g=${g}&m=1${q.get('o')?'&o=1':''}${lis?'&l='+lis:''}`);return}}
+    if(x&&!pod&&c.length>3000){save({i:id,g,x,u});if(stored()?.x===x&&!/[?&]s=/.test(location.search)){away=true;location.replace(location.pathname+'?s='+Date.now().toString(36)+`#${key}&i=${id}&g=${g}&m=1${q.get('o')?'&o=1':''}${lis?'&l='+lis:''}${want0>=0?'&at='+want0:''}`);return}}
     if(x){const o={i:id,g,x,u};save(o);t=resume();soon(o,q.get('o')&&id)}else say('字幕讀取失敗，請回 app 再按一次。')}
   else if(v&&q.get('m')&&stored()){free=true;t=resume();soon(stored(),q.get('o')&&id)}
   else $('whole').hidden=!stored()}
@@ -109,7 +109,7 @@ function subsOn(o){S=o;nowN=-1;L=o.x.split('\n').map(l=>{const[a,x,z]=l.split('\
   try{bag=JSON.parse(localStorage.getItem('fx-bag-'+o.i)||'[]')}catch{bag=[]}bagUi();cueUi()}
 const cueEl=n=>$('cues').children[n];
 function cueUi(){if(ready)$('sp').hidden=true;if(!S||!ready)return;let n=P.getCurrentTime?.()||0;if(aim&&n<aim.x&&n>aim.x-12)n=aim.x;let k=-1;while(k+1<L.length&&L[k+1].t<=n+.25)k++;if(k===nowN)return;
-  cueEl(nowN)?.classList.remove('now');nowN=k;const el=cueEl(k);if(!el)return;el.classList.add('now');if((!lm||lm.k===6&&run&&(lm.to||lm.tz))&&Date.now()>still&&!pick){const go=()=>{const d=el.getBoundingClientRect().top-$('top').getBoundingClientRect().bottom-6,far=Math.abs(d)>1500;if(Math.abs(d)>2)scrollTo({top:scrollY+d,behavior:far?'auto':'smooth'});return far};if(go())for(const w of[150,500])setTimeout(()=>{if(nowN===k&&Date.now()>still)go()},w)}}
+  cueEl(nowN)?.classList.remove('now');nowN=k;const el=cueEl(k);if(!el)return;el.classList.add('now');if((!lm||(lm.k===6||lm.k===7)&&run&&(lm.to||lm.tz))&&Date.now()>still&&!pick){const go=()=>{const d=el.getBoundingClientRect().top-$('top').getBoundingClientRect().bottom-6,far=Math.abs(d)>1500;if(Math.abs(d)>2)scrollTo({top:scrollY+d,behavior:far?'auto':'smooth'});return far};if(go())for(const w of[150,500])setTimeout(()=>{if(nowN===k&&Date.now()>still)go()},w)}}
 setInterval(()=>{if(S)cueUi()},200);
 for(const n of['touchmove','wheel'])addEventListener(n,()=>{still=Date.now()+5000},{passive:true});
 const play=x=>{free=true;if(x!=null&&ready){still=0;from(x)}else if(ready){say('');P.setPlaybackRate(rate);P.playVideo()}else say(pod?'請先在上面選這一集的聲音。':'影片還在載入，請稍等一下。')};
@@ -196,7 +196,7 @@ async function podStart(){P=AP;$('q').value=pod.n;
   $('src').hidden=false;if(isAudio(pod.a)||/^https?:\/\/podcasts\.apple\.com\//i.test(pod.a))look(pod.a,true)}
 
 /* ---- guided listening: a couple of minutes at a time, ears first ---- */
-let lis='',lm=null,run=null;
+let want0=-1,lis='',lm=null,run=null;
 const LEN=()=>+mem('llen')||2,lsave=()=>lm.redo||lm.rev?0:mem('lis-'+v,JSON.stringify({d:lm.d,s:lm.s,k:lm.k,n:lm.n,b:lm.b,r1:lm.r1,p:lm.p,len:lm.len}));
 const stopOf=k=>{const x=L[k],y=L[k+1]?.t??1e9;return Math.min(y,x.t+Math.max(4,x.x.length/8+2))},ends=k=>/[.!?…]["»”)]?\s*$/.test(L[k].x);
 /* where the stretch that starts at line a stops, and the sentences inside it */
@@ -220,9 +220,9 @@ const Bt=(k,t,c='')=>`<button data-l="${k}" class="${c}">${t}</button>`;
 function lmUi(m=''){const k=lm.k,u=lm.u?.[k===4?lm.sh[lm.n]:lm.n],end=L[L.length-1].t,ut=u&&L.slice(u.a,u.b+1);let h='';
   const txt=(k===6||k===7)&&(lm.to||lm.tz);document.body.classList.toggle('lmt',k===3||k===11&&!!lm.see||!!txt);$('cues').classList.toggle('noo',!!txt&&!lm.to);if(k===3)lmCues();if(txt){const on=[...$('cues').children];on.forEach((e,n)=>e.classList.toggle('in1',n>=lm.s&&n<lm.e));zhUi(!!lm.tz)}if(k===11&&lm.see)xCues();if(k>9){$('lmb').innerHTML=xUi();return}
   if(!k){const a=lineAt(lm.d),fin=a>=L.length,i=fin?0:a,b=segOf(i,lm.len),o=lm.old;
-    h=`<h2>聽力練習</h2>${xHome()}${passages().length||lm.any?'<h3>逐段精聽</h3>':''}<p class="sm">${lm.d>1?`已經練到 ${clock(Math.min(lm.d,end))}，全長約 ${clock(end)}`:`全長約 ${clock(end)}，一次只練一小段`}</p>${o?Bt('cont',`繼續上次的第 ${o.k} 步`,passages().length?'':'go'):''}${Bt('start',fin?'全部練完了，從頭再練':`練 ${clock(L[i].t)}–${clock(stopOf(b-1))} 這一段`,passages().length||o?'':'go')}
+    h=`<h2>聽力練習</h2>${xHome()}${passages().length||lm.any||sgHard().length?'<h3>練新的一段</h3>':''}<p class="sm">${lm.d>1?`已經練到 ${clock(Math.min(lm.d,end))}，全長約 ${clock(end)}`:`全長約 ${clock(end)}，一次只練一小段`}</p>${o?Bt('cont',`繼續上次的第 ${o.k} 步`,passages().length||sgHard().length?'':'go'):''}${Bt('start',fin?'全部練完了，從頭再練':`練 ${clock(L[i].t)}–${clock(stopOf(b-1))} 這一段`,passages().length||o||sgHard().length?'':'go')}
       <p>每次練多長？</p><div class="g3">${[1,2,3].map(n=>`<button data-l="len${n}" aria-pressed="${n===lm.len}">${n} 分鐘</button>`).join('')}</div><div class="g">${fin?'':Bt('skip','跳過這一段')}${lm.d>1?Bt('rev','複習上一段，不看字幕'):''}${lm.d>1&&!fin?Bt('zero','從頭開始'):''}${Bt('quit','改看完整字幕')}</div>${sgList()}`}
-  else if(k===7)h=`<h2>這一段練完了</h2><p>${lm.r1&&lm.r2?`第一遍聽懂：<strong>${RT[lm.r1]}</strong><br>最後一遍：<strong>${RT[lm.r2]}</strong>`:`最後一遍聽懂：<strong>${RT[lm.r2]||'—'}</strong>`}</p><p>這一段對你來說：</p><div class="g4">${DIF.slice(1).map((t,i)=>`<button data-l="df${i+1}" aria-pressed="${sgNow()?.[2]===i+1}">${t}</button>`).join('')}</div><p class="sm">標「很難」或「偏難」的段落，之後可以集中再練。</p>${S.u?`<a class="b go" id="lgo" target="_blank" href="${lmCode()}">回 app，算一次練習</a>`:Bt('copy','複製，回 app 算一次練習','go')}<div class="g">${lm.e<L.length?Bt('more','再練下一段'):''}${Bt('quit','改看完整字幕')}</div>${lmTx()}`;
+  else if(k===7)h=`<h2>這一段練完了</h2><p>${lm.r1&&lm.r2?`第一遍聽懂：<strong>${RT[lm.r1]}</strong><br>最後一遍：<strong>${RT[lm.r2]}</strong>`:`最後一遍聽懂：<strong>${RT[lm.r2]||'—'}</strong>`}</p><p>這一段對你來說：</p><div class="g4">${DIF.slice(1).map((t,i)=>`<button data-l="df${i+1}" aria-pressed="${sgNow()?.[2]===i+1}">${t}</button>`).join('')}</div><p class="sm">先依你的回答標好了，可以改。「很難」和「偏難」之後會集中再練。</p><h3>再聽這一段</h3><div class="g3">${Bt('q75','慢速')}${Bt('q1','正常')}${Bt('q15','1.5 倍')}</div>${lmTx()}<div style="height:4px"></div>${S.u?`<a class="b go" id="lgo" target="_blank" href="${lmCode()}">回 app，存下來${lm.c>1?`（練了 ${lm.c} 段）`:''}</a>`:Bt('copy','複製，回 app 存下來','go')}${lm.redo&&sgLeft().length?Bt('hard',`下一個較難的段落（還有 ${sgLeft().length} 段）`):''}<div class="g">${lineAt(lm.d)<L.length?Bt('more','再練新的一段'):''}${Bt('xhome','看全部段落')}</div>`;
   else{h=`<div class="lt"><span>${lm.rev?'複習':`${k}／6`}</span>${Bt('quit','結束')}</div><div class="lb"><i style="width:${lm.rev?100:k/6*100}%"></i></div><h2>${LN[k]}</h2>`;
     if(k===1||k===5||k===6)h+=`<p>${k===1?'不用每個字都聽懂。想一想：是誰、在哪裡、發生什麼事？':k===5?'聽不清楚沒關係，讓耳朵先習慣快的。接著聽正常速度，會覺得清楚很多。':'不看字幕，看看比第一遍多聽懂多少。'}</p>${Bt('seg',`${m==='on'?'從頭播':'播放'} ${clock(L[lm.s].t)}–${clock(segE())}`,m==='end'?'':'go')}${k===5?Bt('next','下一步',m==='end'?'go':''):`<p>聽完後，你聽懂多少？</p><div class="g3">${[1,2,3].map(n=>Bt('r'+n,RT[n],m==='end'?'go':'')).join('')}</div>${k===6?lmTx():''}`}`;
     if(k===2)h+=`<p>第 ${lm.n+1} 句，共 ${lm.u.length} 句</p><p class="sm">再聽一次：</p><div class="g3">${Bt('us','慢速')}${Bt('u','正常')}${Bt('uf','1.5 倍')}</div><div class="g">${Bt('no','沒聽懂')}${Bt('yes','聽懂了','go')}</div>${lm.n?Bt('prev','上一句'):''}`;
@@ -231,36 +231,42 @@ function lmUi(m=''){const k=lm.k,u=lm.u?.[k===4?lm.sh[lm.n]:lm.n],end=L[L.length
   $('lmb').innerHTML=h}
 const lmTx=()=>`<div class="g"><button data-l="to" aria-pressed="${!!lm.to}">${lm.to?'隱藏':'顯示'}原文</button><button data-l="tz" aria-pressed="${!!lm.tz}">${lm.tz?'隱藏':'顯示'}譯文</button></div>`;
 function lmCues(){const on=new Set();for(const[i,u]of lm.u.entries())if(!lm.b.length||lm.all||lm.b.includes(i))for(let n=u.a;n<=u.b;n++)on.add(n);[...$('cues').children].forEach((e,n)=>e.classList.toggle('in1',on.has(n)));zhUi(L.some(x=>x.z))}
-const lmCode=()=>APP+S.u+'#'+lmRaw(),lmRaw=()=>`lis-${S.i}-${Math.round(lm.d)}-m${mkGet().map(Math.round).join('x')}-g${sgGet().map(x=>x.join('x')).join('z')}-n${lm.id??=Date.now().toString(36)}-v${lm.ver||0}`+(bag.length?'-'+code(bag):'');
+const lmCode=()=>APP+S.u+'#'+lmRaw(),lmRaw=()=>`lis-${S.i}-${Math.round(lm.d)}-m${mkGet().map(Math.round).join('x')}-g${sgGet().map(x=>x.join('x')).join('z')}-n${lm.id??=Date.now().toString(36)}-v${lm.ver||0}-c${lm.c||0}`+(bag.length?'-'+code(bag):'');
 function lmLine(n){const u=lm.u.find(u=>n>=u.a&&n<=u.b);if(u)playTo(L[u.a].t,uE(u),null,lm.sl?.75:1)}
 const lmU=q=>{const u=lm.u[lm.k===4?lm.sh[lm.n]:lm.n];playTo(L[u.a].t,uE(u),()=>{if(lm?.k===4)lmUi('you')},q)};
-$('lmb').addEventListener('click',async ev=>{const b=ev.target.closest('[data-l],#lgo');if(!b||!lm)return;if(b.id==='lgo'){if(bag.length)setTimeout(()=>{bag=[];bagUi()},800);return}const c=b.dataset.l,k=lm.k;if(xClick(c))return;
+$('lmb').addEventListener('click',async ev=>{const b=ev.target.closest('[data-l],#lgo');if(!b||!lm)return;if(b.id==='lgo'){setTimeout(()=>{if(lm){lm.id=null;lm.c=0;lm.any=0}},900);if(bag.length)setTimeout(()=>{bag=[];bagUi()},800);return}const c=b.dataset.l,k=lm.k;if(xClick(c))return;
   if(c==='quit')return lmOff();if(c.startsWith('len')){lm.len=+c[3];mem('llen',c[3]);lm.old=null;return lmUi()}
   if(c==='cont'){const o=lm.old;lmSeg(o.s,lm.len);lm.b=lm.b.filter(i=>i<lm.u.length);lm.old=null;if(o.k===2){lm.k=2;lm.n=Math.min(+o.n||0,lm.u.length-1);lsave();lmUi();return lmU(1)}if(o.k===4)return lmGo(4);return lmGo(o.k)}
-  if(c==='start'||c==='more'){let a=lineAt(lm.d);if(a>=L.length)a=0;lm.old=null;lm.rev=lm.redo=false;lm.id=null;lm.r1=lm.r2=0;lm.all=lm.to=lm.tz=false;lm.b=[];lmSeg(a,lm.len);lmGo(1);return lmPlaySeg()}
+  if(c==='start'||c==='more'){let a=lineAt(lm.d);if(a>=L.length)a=0;lm.old=null;lm.rev=lm.redo=false;lm.r1=lm.r2=0;lm.all=lm.to=lm.tz=false;lm.b=[];lmSeg(a,lm.len);lmGo(1);return lmPlaySeg()}
   if(c==='skip'){const b=segOf(lineAt(lm.d),lm.len);lm.d=b<L.length?L[b].t:stopOf(b-1)+1;lm.old=null;mem('lis-'+v,JSON.stringify({d:lm.d,p:lm.p,len:lm.len}));return lmUi()}
-  if(/^df\d$/.test(c)){const n=+c[2],l=sgGet().filter(x=>x[0]!==sgKey()),same=sgNow()?.[2]===n;if(!same)l.push([sgKey(),sgEnd(),n,today()]);sgSet(l);lm.any=1;return lmUi()}
-  if(/^sg\d+$/.test(c)){const x=sgGet().find(x=>x[0]===+c.slice(2));if(x){sgOpen(x);lmPlaySeg()}return}
+  if(/^df\d$/.test(c)){sgPut(sgKey(),sgEnd(),+c[2]);return lmUi()}
+  if(/^sg\d+x\d+$/.test(c)){lm.dn=[];sgOpen(c.slice(2).split('x').map(Number));lmPlaySeg();return}
   if(c==='zero'){lm.d=0;lm.old=null;return lmUi()}
-  if(c==='rev'){lm.rev=true;lm.redo=false;lm.to=lm.tz=false;lm.id=null;lm.r1=lm.r2=0;lmSeg(Math.min(lineAt(lm.p),L.length-1),lm.len);lmGo(6);return lmPlaySeg()}
-  if(c==='seg')return lmPlaySeg();
-  if(/^r\d$/.test(c)){lm[k===1?'r1':'r2']=+c[1];lmGo(k===1?2:7);if(k===1)lmU(1);return}
+  if(c==='rev'){lm.rev=true;lm.redo=false;lm.to=lm.tz=false;lm.r1=lm.r2=0;lmSeg(Math.min(lineAt(lm.p),L.length-1),lm.len);lmGo(6);return lmPlaySeg()}
+  if(c==='seg')return lmPlaySeg();if(c==='q75'||c==='q1'||c==='q15')return lmPlaySeg({q75:.75,q1:1,q15:1.5}[c]);
+  if(c==='hard'){const x=(k===7?sgLeft():sgHard())[0];if(x){if(k!==7)lm.dn=[];sgOpen(x);lmPlaySeg()}return}
+  if(/^r\d$/.test(c)){if(k!==1){const x=sgNow();if(x)sgPut(x[0],x[1],x[2]);else sgPut(sgKey(),sgEnd(),+c[1]);(lm.dn??=[]).push(sgKey());lm.c=(lm.c||0)+1}lm[k===1?'r1':'r2']=+c[1];lmGo(k===1?2:7);if(k===1)lmU(1);return}
   if(c==='u')return lmU(1);if(c==='us')return lmU(.75);if(c==='uf')return lmU(1.5);
   if(c==='prev'){lm.n--;lm.b=lm.b.filter(i=>i!==lm.n);lmUi();return lmU(1)}
   if(c==='yes'||c==='no'){if(c==='no'&&!lm.b.includes(lm.n))lm.b.push(lm.n);if(lm.n+1<lm.u.length){halt();lm.n++;lsave();lmUi();return lmU(1)}return lmGo(3)}
   if(c==='to'||c==='tz'){if(c==='tz'&&!lm.tz&&!L.slice(lm.s,lm.e).some(x=>x.z))return pop('這一段還沒有中文。請回 app 的「聽力」頁準備中文字幕，再重新打開。');lm[c]=!lm[c];const o=$('lmb').querySelector('[data-l=seg]')?.textContent.startsWith('從頭播')?'on':'';lmUi(o);nowN=-1;cueUi();return}if(c==='all'){lm.all=!lm.all;return lmUi()}if(c==='slow'){lm.sl=!lm.sl;return lmUi()}
   if(c==='nx'){if(lm.n+1<lm.sh.length){halt();lm.n++;lmUi();return lmU(1)}lmGo(5);return lmPlaySeg()}
   if(c==='next'){lmGo(k+1);if(k===3)lmU(1);if(k===5)lmPlaySeg();return}
-  if(c==='copy'){const t=lmRaw();try{await navigator.clipboard.writeText(t);pop('已複製。到 app 按「加入內容」貼上，再按下方的按鈕。')}catch{prompt('請複製這串文字，貼到 app 的「加入內容」：',t)}}});
-function lmPlaySeg(){const k=lm.k;lmUi('on');playTo(L[lm.s].t,segE(),()=>{if(lm?.k===k){lmUi('end');if(lm.to||lm.tz)scrollTo({top:0,behavior:'smooth'})}},k===5?1.5:1)}
+  if(c==='copy'){const t=lmRaw();try{await navigator.clipboard.writeText(t);lm.id=null;lm.c=0;pop('已複製。到 app 按「加入內容」貼上，再按下方的按鈕。')}catch{prompt('請複製這串文字，貼到 app 的「加入內容」：',t)}}});
+function lmPlaySeg(q=0){const k=lm.k;lmUi('on');playTo(L[lm.s].t,segE(),()=>{if(lm?.k===k){lmUi('end');if(lm.to||lm.tz)scrollTo({top:0,behavior:'smooth'})}},q||(k===5?1.5:1))}
 
 /* ---- places marked as not understood while watching with subtitles, practised on their own later ---- */
 /* how hard each practised stretch was, by where it starts: [start, end, 1 hard … 4 easy, day] */
 const DIF=['','很難','偏難','剛好','簡單'],today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const sgGet=()=>{try{const l=JSON.parse(mem('sg-'+v)||'[]');return Array.isArray(l)?l.filter(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)):[]}catch{return[]}},sgSet=l=>{mem('sg-'+v,JSON.stringify(l.sort((a,b)=>a[0]-b[0]).slice(0,120)));if(lm)lm.ver=(lm.ver||0)+1};
 const sgKey=()=>Math.round(L[lm.s].t),sgEnd=()=>lm.e<L.length?Math.round(L[lm.e].t):Math.ceil(segE()),sgNow=()=>sgGet().find(x=>x[0]===sgKey()),sgHard=()=>sgGet().filter(x=>x[2]<3).sort((a,b)=>a[2]-b[2]||a[3]-b[3]);
-function sgOpen(x){lm.old=null;lm.rev=false;lm.redo=true;lm.id=null;lm.r1=lm.r2=0;lm.all=lm.to=lm.tz=false;lm.b=[];lm.s=Math.min(lineAt(x[0]-.5),L.length-1);let b=L.findIndex((y,i)=>i>lm.s&&y.t>=x[1]-.6);lm.e=b<0?L.length:b;lm.u=unitsOf(lm.s,lm.e);lmGo(1)}
-const sgList=()=>{const l=sgGet().sort((a,b)=>a[2]-b[2]||a[3]-b[3]);return l.length?`<h3>練過的段落</h3><p class="sm">難的排在前面，點一下就再練一次。</p><div class="sg">${l.map(x=>`<button data-l="sg${x[0]}"><span>${clock(x[0])}–${clock(x[1])}</span><b class="d${x[2]}">${DIF[x[2]]}</b></button>`).join('')}</div>`:''};
+function sgOpen(x){lm.old=null;lm.rev=false;lm.redo=true;lm.r1=lm.r2=0;lm.all=lm.to=lm.tz=false;lm.b=[];lm.s=Math.min(lineAt(x[0]-.5),L.length-1);let b=L.findIndex((y,i)=>i>lm.s&&y.t>=x[1]-.6);lm.e=b<0?L.length:b;lm.u=unitsOf(lm.s,lm.e);lmGo(1)}
+/* the whole recording cut into stretches; the ones already practised keep their own edges */
+function sgAll(){const S0=sgGet(),o=[];let i=0;while(i<L.length){const t=Math.round(L[i].t),x=S0.find(x=>x[0]===t);let b;if(x){b=L.findIndex((y,k)=>k>i&&y.t>=x[1]-.6);if(b<0)b=L.length;o.push(x)}else{b=segOf(i,lm.len);for(const y of S0){const k=lineAt(y[0]-.5);if(k>i&&k<b)b=k}o.push([t,b<L.length?Math.round(L[b].t):Math.ceil(stopOf(b-1)),0,0])}i=Math.max(b,i+1)}return o}
+const sgLeft=()=>sgHard().filter(x=>!lm.dn?.includes(x[0]));
+const sgList=()=>`<h3>全部段落</h3><p class="sm">點時間就練那一段，右邊可以直接標難易度。</p><div class="sg">${sgAll().map(x=>`<div><button data-l="sg${x[0]}x${x[1]}">${clock(x[0])}–${clock(x[1])}</button><select data-sg="${x[0]}x${x[1]}" class="d${x[2]}" aria-label="${clock(x[0])} 的難易度">${['還沒標',...DIF.slice(1)].map((t,i)=>`<option value="${i}" ${i===x[2]?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}</div>`;
+const sgPut=(a,b,n)=>{const l=sgGet().filter(x=>x[0]!==a);if(n)l.push([a,b,n,today()]);sgSet(l);lm.any=1};
+$('lmb').addEventListener('change',e=>{const k=e.target.dataset.sg;if(!k||!lm)return;const[a,b]=k.split('x').map(Number),y=scrollY;sgPut(a,b,+e.target.value);lmUi();scrollTo(0,y)});
 const mkGet=()=>{try{const l=JSON.parse(mem('mk-'+v)||'[]');return Array.isArray(l)?l.filter(Number.isFinite):[]}catch{return[]}},mkSet=l=>{mem('mk-'+v,JSON.stringify([...new Set(l)].sort((a,b)=>a-b)));if(lm)lm.ver=(lm.ver||0)+1};
 let uc={};const U=()=>uc.L===L?uc.u:(uc={L,u:unitsOf(0,L.length)}).u,uAt=x=>{const u=U();let k=0;while(k+1<u.length&&L[u[k+1].a].t<=x)k++;return k};
 /* neighbouring marks make one passage */
@@ -268,8 +274,8 @@ function passages(){const u=U(),o=[];for(const t of mkGet()){const i=uAt(t+.01),
 const pT=p=>[L[U()[p.a].a].t,uE(U()[p.b])];
 function xGo(k){halt();lm.k=k;lmUi();scrollTo(0,0)}
 function xPlay(q=1){const[a,b]=pT(lm.P[lm.pi]);playTo(a,b,null,q)}
-const back2=()=>S.u?`<a class="b go" id="lgo" target="_blank" href="${lmCode()}">回 app，存下來並算一次</a>`:Bt('copy','複製，回 app 存下來並算一次','go');
-function xHome(){const n=passages().length;return`${n?`<p>有 <strong>${n} 段</strong>沒聽懂的等著練。</p>${Bt('xp',`練沒聽懂的 ${n} 段`,'go')}`:''}${lm.any?back2():''}`}
+const back2=()=>S.u?`<a class="b go" id="lgo" target="_blank" href="${lmCode()}">回 app，存下來</a>`:Bt('copy','複製，回 app 存下來','go');
+function xHome(){const n=passages().length,h=sgHard().length;return`${h?Bt('hard',`再練較難的 ${h} 段`,'go'):''}${n?Bt('xp',`練沒聽懂的 ${n} 句`,h?'':'go'):''}${lm.any?back2():''}`}
 function xUi(){const k=lm.k;
   if(k===11){const p=lm.P[lm.pi],[a,b]=pT(p);return`<div class="lt"><span>第 ${lm.pi+1} 段，共 ${lm.P.length} 段</span>${Bt('xend','先到這裡')}</div><div class="lb"><i style="width:${(lm.pi+1)/lm.P.length*100}%"></i></div><h2>沒聽懂的段落 <small class="sm">${clock(a)}–${clock(b)}</small></h2><p class="sm">先聽幾次，再看字幕。</p><div class="g3">${Bt('x75','慢速')}${Bt('x1','正常')}${Bt('x15','1.5 倍')}</div>${Bt('see',lm.see?'隱藏字幕':'看字幕和中文')}<div class="g">${Bt('keep','還要再練')}${Bt('ok','聽懂了','go')}</div>`}
   const n=passages().length;return`<h2>這次練完了</h2><p>練了 ${lm.did} 段，聽懂 ${lm.okn} 段。${n?`還有 ${n} 段，下次再練。`:'標起來的都聽懂了！'}</p>${back2()}<div class="g">${n?Bt('xp','再練一輪'):''}${Bt('xhome','回聽力練習')}</div>`}
@@ -278,12 +284,12 @@ function xCues(){const on=new Set(),u=U(),p=lm.P[lm.pi];for(let i=p.a;i<=p.b;i++
 function markNow(){const k=uAt(Math.max(0,P.getCurrentTime()-.9*rate)),t=L[U()[k].a].t,l=mkGet();try{navigator.vibrate?.(30)}catch{}if(l.includes(t))return[t,false];mkSet([...l,t]);return[t,true]}
 $('sm').onclick=()=>{if(!ready)return say(pod?'請先在上面選這一集的聲音。':'影片還在載入，請稍等一下。');const[t,n]=markNow();pop(n?`已標 ${clock(t)} 這句沒聽懂，共 ${passages().length} 段。之後按「聽力練習」專門練這些。`:`${clock(t)} 這句已經標了。`)};
 /* opened straight at the marked passages: begin as soon as the sound can play */
-function xOpen(){const w=lis;lmStart();if(w==='4'&&lm&&sgHard().length){sgOpen(sgHard()[0]);const me=lm,z=setInterval(()=>{if(lm!==me||lm.k!==1)return clearInterval(z);if(ready){clearInterval(z);lmPlaySeg()}},200);return}const p=passages();if(w!=='3'||!lm||!p.length)return;lm.P=p;lm.u=U();lm.pi=lm.did=lm.okn=0;lm.see=false;xGo(11);const me=lm,z=setInterval(()=>{if(lm!==me||lm.k!==11)return clearInterval(z);if(!ready)return;clearInterval(z);xPlay()},200)}
+function xOpen(){const w=lis;lmStart();if(w==='4'&&lm&&sgHard().length){lm.dn=[];sgOpen(sgHard().find(x=>x[0]===want0)||sgHard()[0]);const me=lm,z=setInterval(()=>{if(lm!==me||lm.k!==1)return clearInterval(z);if(ready){clearInterval(z);lmPlaySeg()}},200);return}const p=passages();if(w!=='3'||!lm||!p.length)return;lm.P=p;lm.u=U();lm.pi=lm.did=lm.okn=0;lm.see=false;xGo(11);const me=lm,z=setInterval(()=>{if(lm!==me||lm.k!==11)return clearInterval(z);if(!ready)return;clearInterval(z);xPlay()},200)}
 function xClick(c){
   if(c==='xhome'){lm.see=false;lm.old=null;xGo(0);return true}
-  if(c==='xp'){lm.P=passages();if(!lm.P.length)return true;lm.u=U();lm.pi=0;lm.did=lm.okn=0;lm.see=false;lm.id=null;lm.sl=false;xGo(11);xPlay();return true}
+  if(c==='xp'){lm.P=passages();if(!lm.P.length)return true;lm.u=U();lm.pi=0;lm.did=lm.okn=0;lm.see=false;lm.sl=false;xGo(11);xPlay();return true}
   if(c==='x75'||c==='x1'||c==='x15'){xPlay({x75:.75,x1:1,x15:1.5}[c]);return true}if(c==='see'){lm.see=!lm.see;lmUi();return true}
-  if(c==='ok'||c==='keep'){lm.did++;lm.any=1;if(c==='ok'){lm.okn++;const d=lm.P[lm.pi].ts;mkSet(mkGet().filter(t=>!d.includes(t)))}lm.see=false;if(lm.pi+1<lm.P.length){lm.pi++;xGo(11);xPlay()}else xGo(13);return true}
+  if(c==='ok'||c==='keep'){lm.did++;lm.any=1;if(c==='ok'){lm.okn++;const d=lm.P[lm.pi].ts;mkSet(mkGet().filter(t=>!d.includes(t)))}lm.see=false;if(lm.pi+1>=lm.P.length)lm.c=(lm.c||0)+1;if(lm.pi+1<lm.P.length){lm.pi++;xGo(11);xPlay()}else xGo(13);return true}
   if(c==='xend'){lm.see=false;xGo(lm.did?13:0);return true}return false}
 $('lmo').onclick=lmStart;
 function rateUi(){for(const b of document.querySelectorAll('[data-rate]'))b.setAttribute('aria-pressed',+b.dataset.rate===rate)}
