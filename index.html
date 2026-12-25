@@ -37,7 +37,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div id="top"><div id="box"><div id="p"></div><div id="pod" hidden><p id="pt"></p><audio id="au" controls preload="metadata"></audio><div class="g" id="pr"><button id="px">更換音檔</button><button id="po" aria-pressed="false">字幕對不上</button></div></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><div class="g3" role="group" aria-label="播放速度" style="grid-column:1/-1"><button data-rate="0.75" aria-pressed="false">慢速</button><button data-rate="1" aria-pressed="true">正常</button><button data-rate="1.5" aria-pressed="false">1.5 倍</button></div><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button><button id="sm" class="go">沒聽懂</button></div></div>
 <div id="src" hidden><label for="q">這一集的聲音</label><input id="q" type="search" enterkeyhint="search" placeholder="單集名稱、Apple Podcasts 連結或音檔網址" autocomplete="off"><button id="qg" class="go">尋找</button><p id="qm" class="sm" role="status">輸入節目和單集名稱，按「尋找」，再從清單選這一集。也可以貼上 Apple Podcasts 連結或音檔網址。</p><div id="hits"></div><label for="af">或選擇手機裡的音檔</label><input id="af" type="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav"></div>
 <div id="lm" hidden><p id="lmsg" role="status" hidden style="margin-bottom:12px"></p><div id="lmb"></div></div>
-<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 20 版）</p><div id="cues"></div></div>
+<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 21 版）</p><div id="cues"></div></div>
 <div class="in" id="one">
 <p id="msg" role="status" hidden></p>
 <div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
@@ -46,7 +46,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 20 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 21 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -219,7 +219,7 @@ const Bt=(k,t,c='')=>`<button data-l="${k}" class="${c}">${t}</button>`;
 function lmUi(m=''){const k=lm.k,u=lm.u?.[k===4?lm.sh[lm.n]:lm.n],end=L[L.length-1].t,ut=u&&L.slice(u.a,u.b+1);let h='';
   document.body.classList.toggle('lmt',k===3||k===11&&!!lm.see);if(k===3)lmCues();if(k===11&&lm.see)xCues();if(k>9){$('lmb').innerHTML=xUi();return}
   if(!k){const a=lineAt(lm.d),fin=a>=L.length,i=fin?0:a,b=segOf(i,lm.len),o=lm.old;
-    h=`<h2>聽力練習</h2>${xHome()}<h3>逐段精聽</h3><p class="sm">${lm.d>1?`已經練到 ${clock(Math.min(lm.d,end))}，全長約 ${clock(end)}`:`全長約 ${clock(end)}，一次只練一小段`}</p>${o?Bt('cont',`繼續上次的第 ${o.k} 步`):''}${Bt('start',fin?'全部練完了，從頭再練':`練 ${clock(L[i].t)}–${clock(stopOf(b-1))} 這一段`)}
+    h=`<h2>聽力練習</h2>${xHome()}${passages().length||lm.any?'<h3>逐段精聽</h3>':''}<p class="sm">${lm.d>1?`已經練到 ${clock(Math.min(lm.d,end))}，全長約 ${clock(end)}`:`全長約 ${clock(end)}，一次只練一小段`}</p>${o?Bt('cont',`繼續上次的第 ${o.k} 步`,passages().length?'':'go'):''}${Bt('start',fin?'全部練完了，從頭再練':`練 ${clock(L[i].t)}–${clock(stopOf(b-1))} 這一段`,passages().length||o?'':'go')}
       <p>每次練多長？</p><div class="g3">${[1,2,3].map(n=>`<button data-l="len${n}" aria-pressed="${n===lm.len}">${n} 分鐘</button>`).join('')}</div><div class="g">${fin?'':Bt('skip','跳過這一段')}${lm.d>1?Bt('rev','複習上一段，不看字幕'):''}${lm.d>1&&!fin?Bt('zero','從頭開始'):''}${Bt('quit','改看完整字幕')}</div>`}
   else if(k===7)h=`<h2>這一段練完了</h2><p>${lm.r1&&lm.r2?`第一遍聽懂：<strong>${RT[lm.r1]}</strong><br>最後一遍：<strong>${RT[lm.r2]}</strong>`:`最後一遍聽懂：<strong>${RT[lm.r2]||'—'}</strong>`}</p><p class="sm">明天不看字幕，再聽一次同一段，會記得更牢。</p>${S.u?`<a class="b go" id="lgo" target="_blank" href="${lmCode()}">回 app，算一次練習</a>`:Bt('copy','複製，回 app 算一次練習','go')}<div class="g">${lm.e<L.length?Bt('more','再練下一段'):''}${Bt('quit','改看完整字幕')}</div>`;
   else{h=`<div class="lt"><span>${lm.rev?'複習':`${k}／6`}</span>${Bt('quit','結束')}</div><div class="lb"><i style="width:${lm.rev?100:k/6*100}%"></i></div><h2>${LN[k]}</h2>`;
@@ -250,36 +250,27 @@ $('lmb').addEventListener('click',async ev=>{const b=ev.target.closest('[data-l]
   if(c==='copy'){const t=lmRaw();try{await navigator.clipboard.writeText(t);pop('已複製。到 app 按「加入內容」貼上，再按下方的按鈕。')}catch{prompt('請複製這串文字，貼到 app 的「加入內容」：',t)}}});
 function lmPlaySeg(){const k=lm.k;lmUi('on');playTo(L[lm.s].t,segE(),()=>{if(lm?.k===k)lmUi('end')},k===5?1.5:1)}
 
-/* ---- the quick way: watch it all once, tap where it was not understood, practise only those places later ---- */
+/* ---- places marked as not understood while watching with subtitles, practised on their own later ---- */
 const mkGet=()=>{try{const l=JSON.parse(mem('mk-'+v)||'[]');return Array.isArray(l)?l.filter(Number.isFinite):[]}catch{return[]}},mkSet=l=>mem('mk-'+v,JSON.stringify([...new Set(l)].sort((a,b)=>a-b)));
 let uc={};const U=()=>uc.L===L?uc.u:(uc={L,u:unitsOf(0,L.length)}).u,uAt=x=>{const u=U();let k=0;while(k+1<u.length&&L[u[k+1].a].t<=x)k++;return k};
 /* neighbouring marks make one passage */
 function passages(){const u=U(),o=[];for(const t of mkGet()){const i=uAt(t+.01),p=o.at(-1);if(p&&i-p.b<=2&&uE(u[i])-L[u[p.a].a].t<=25){p.b=Math.max(p.b,i);p.ts.push(t)}else o.push({a:i,b:i,ts:[t]})}return o}
-const svPos=()=>+mem('sv-'+v)||0,pT=p=>[L[U()[p.a].a].t,uE(U()[p.b])];
+const pT=p=>[L[U()[p.a].a].t,uE(U()[p.b])];
 function xGo(k){halt();lm.k=k;lmUi();scrollTo(0,0)}
 function xPlay(q=1){const[a,b]=pT(lm.P[lm.pi]);playTo(a,b,null,q)}
 const back2=()=>S.u?`<a class="b go" id="lgo" target="_blank" href="${lmCode()}">回 app，存下來並算一次</a>`:Bt('copy','複製，回 app 存下來並算一次','go');
-function xHome(){const n=passages().length,p=svPos(),end=L[L.length-1].t;return`<p>${n?`有 <strong>${n} 段</strong>沒聽懂的等著練。`:'先不停下來看一遍，聽不懂就按一下，之後只練那些地方。'}</p>${n?Bt('xp',`練沒聽懂的 ${n} 段`,'go'):''}${Bt('xs',p>5&&p<end-5?`繼續看，從 ${clock(p)}`:'快速看一遍，標出聽不懂的',n?'':'go')}${p>5&&p<end-5?Bt('xs0','從頭看一遍'):''}${lm.any?back2():''}`}
+function xHome(){const n=passages().length;return`${n?`<p>有 <strong>${n} 段</strong>沒聽懂的等著練。</p>${Bt('xp',`練沒聽懂的 ${n} 段`,'go')}`:''}${lm.any?back2():''}`}
 function xUi(){const k=lm.k;
-  if(k===10)return`<div class="lt"><span id="xt"></span>${Bt('xhome','先到這裡')}</div><div class="lb"><i id="xb"></i></div>${Bt('mk','這裡沒聽懂','go big')}<p role="status" id="xm">聽不懂就按一下，影片不會停。</p><div class="g">${Bt('un','取消剛才標的')}${Bt('b5','退回 5 秒')}</div><div class="g3" role="group" aria-label="播放速度">${[[.75,'慢速'],[1,'正常'],[1.5,'1.5 倍']].map(([r,t])=>`<button data-rate="${r}" aria-pressed="${r===rate}">${t}</button>`).join('')}</div><button data-l="cap" aria-pressed="${!!lm.cap}">${lm.cap?'隱藏字幕':'顯示字幕'}</button><p class="lx" id="xc" lang="${S.g}"></p>`;
-  if(k===12){const n=passages().length;return`<h2>看完了</h2><p>${n?`標了 <strong>${n} 段</strong>沒聽懂的。現在練，或之後再練都可以。`:'一段都沒有標，全部聽懂了！'}</p>${n?Bt('xp',`現在練這 ${n} 段`,'go'):''}${back2()}${Bt('xhome','回聽力練習')}`}
   if(k===11){const p=lm.P[lm.pi],[a,b]=pT(p);return`<div class="lt"><span>第 ${lm.pi+1} 段，共 ${lm.P.length} 段</span>${Bt('xend','先到這裡')}</div><div class="lb"><i style="width:${(lm.pi+1)/lm.P.length*100}%"></i></div><h2>沒聽懂的段落 <small class="sm">${clock(a)}–${clock(b)}</small></h2><p class="sm">先聽幾次，再看字幕。</p><div class="g3">${Bt('x75','慢速')}${Bt('x1','正常')}${Bt('x15','1.5 倍')}</div>${Bt('see',lm.see?'隱藏字幕':'看字幕和中文')}<div class="g">${Bt('keep','還要再練')}${Bt('ok','聽懂了','go')}</div>`}
   const n=passages().length;return`<h2>這次練完了</h2><p>練了 ${lm.did} 段，聽懂 ${lm.okn} 段。${n?`還有 ${n} 段，下次再練。`:'標起來的都聽懂了！'}</p>${back2()}<div class="g">${n?Bt('xp','再練一輪'):''}${Bt('xhome','回聽力練習')}</div>`}
 function xCues(){const on=new Set(),u=U(),p=lm.P[lm.pi];for(let i=p.a;i<=p.b;i++)for(let n=u[i].a;n<=u[i].b;n++)on.add(n);[...$('cues').children].forEach((e,n)=>e.classList.toggle('in1',on.has(n)));zhUi(L.some(x=>x.z))}
-let xs=0;setInterval(()=>{if(!lm||lm.k!==10||!ready||!$('xt'))return;const n=P.getCurrentTime()||0,end=stopOf(L.length-1),st=P.getPlayerState();$('xt').textContent=`${clock(Math.max(0,n))}／${clock(end)}，標了 ${mkGet().length} 處`;$('xb').style.width=Math.min(100,n/end*100)+'%';
-  $('xc').textContent=lm.cap&&n>=L[0].t?L.slice(U()[uAt(n)].a,U()[uAt(n)].b+1).map(x=>x.x).join(' '):'';if(st===1&&Date.now()-xs>3000&&!aim){xs=Date.now();mem('sv-'+v,Math.floor(n))}if(st===0||st===1&&n>=end){mem('sv-'+v,null);lm.any=1;xGo(12)}},250);
 /* mark the sentence being heard; people press a moment late */
 function markNow(){const k=uAt(Math.max(0,P.getCurrentTime()-.9*rate)),t=L[U()[k].a].t,l=mkGet();try{navigator.vibrate?.(30)}catch{}if(l.includes(t))return[t,false];mkSet([...l,t]);return[t,true]}
 $('sm').onclick=()=>{if(!ready)return say(pod?'請先在上面選這一集的聲音。':'影片還在載入，請稍等一下。');const[t,n]=markNow();pop(n?`已標 ${clock(t)} 這句沒聽懂，共 ${passages().length} 段。之後按「聽力練習」專門練這些。`:`${clock(t)} 這句已經標了。`)};
-/* opened straight at the quick viewing or at the marked passages: begin as soon as the sound can play */
-function xOpen(){const w=lis;lmStart();if(w==='1'||!lm)return;const p=passages();if(w==='3'&&!p.length)return;if(w==='2'){lm.id=null;xGo(10)}else{lm.P=p;lm.u=U();lm.pi=lm.did=lm.okn=0;lm.see=false;xGo(11)}
-  const me=lm,z=setInterval(()=>{if(lm!==me||lm.k!==(w==='2'?10:11))return clearInterval(z);if(!ready)return;clearInterval(z);if(w==='2'){const s=svPos();rate=1;free=true;from(s>5&&s<L[L.length-1].t-5?s-2:0)}else xPlay()},200)}
-function xClick(c){const now=()=>P.getCurrentTime();
-  if(c==='xs'||c==='xs0'){if(!ready){say(pod?'請先選這一集的聲音。':'影片還在載入，請稍等一下。');return true}const p=c==='xs'?svPos():0,go=p>5&&p<L[L.length-1].t-5?p-2:0;lm.id=null;rate=1;xGo(10);free=true;from(go);return true}
-  if(c==='mk'){if(!ready){say(pod?'請先選這一集的聲音。':'影片還在載入，請稍等一下。');return true}const[t,n]=markNow();lm.any=1;if(n)(lm.hist??=[]).push(t);$('xm').textContent=n?`已標 ${clock(t)} 這句，繼續聽。`:`${clock(t)} 這句已經標了。`;return true}
-  if(c==='un'){const t=lm.hist?.pop();if(t!=null)mkSet(mkGet().filter(x=>x!==t));$('xm').textContent=t!=null?`已取消 ${clock(t)}。`:'沒有可以取消的。';return true}
-  if(c==='b5'){from(Math.max(0,now()-5));return true}if(c==='cap'){lm.cap=!lm.cap;const b=$('lmb').querySelector('[data-l=cap]');b.textContent=lm.cap?'隱藏字幕':'顯示字幕';b.setAttribute('aria-pressed',lm.cap);return true}
-  if(c==='xhome'){if(lm.k===10&&ready)mem('sv-'+v,Math.floor(now()));lm.see=false;lm.old=null;xGo(0);return true}
+/* opened straight at the marked passages: begin as soon as the sound can play */
+function xOpen(){const w=lis;lmStart();const p=passages();if(w!=='3'||!lm||!p.length)return;lm.P=p;lm.u=U();lm.pi=lm.did=lm.okn=0;lm.see=false;xGo(11);const me=lm,z=setInterval(()=>{if(lm!==me||lm.k!==11)return clearInterval(z);if(!ready)return;clearInterval(z);xPlay()},200)}
+function xClick(c){
+  if(c==='xhome'){lm.see=false;lm.old=null;xGo(0);return true}
   if(c==='xp'){lm.P=passages();if(!lm.P.length)return true;lm.u=U();lm.pi=0;lm.did=lm.okn=0;lm.see=false;lm.id=null;lm.sl=false;xGo(11);xPlay();return true}
   if(c==='x75'||c==='x1'||c==='x15'){xPlay({x75:.75,x1:1,x15:1.5}[c]);return true}if(c==='see'){lm.see=!lm.see;lmUi();return true}
   if(c==='ok'||c==='keep'){lm.did++;lm.any=1;if(c==='ok'){lm.okn++;const d=lm.P[lm.pi].ts;mkSet(mkGet().filter(t=>!d.includes(t)))}lm.see=false;if(lm.pi+1<lm.P.length){lm.pi++;xGo(11);xPlay()}else xGo(13);return true}
