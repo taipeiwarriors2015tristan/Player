@@ -38,14 +38,14 @@ rt{font-size:.52em;font-weight:500;line-height:1.2;-webkit-user-select:none;user
 <div id="top"><div id="box"><div id="p"></div><div id="pod" hidden><p id="pt"></p><audio id="au" controls preload="metadata"></audio><div class="g" id="pr"><button id="px">更換音檔</button><button id="po" aria-pressed="false">字幕對不上</button></div></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><div class="g3" role="group" aria-label="播放速度" style="grid-column:1/-1"><button data-rate="0.75" aria-pressed="false">慢速</button><button data-rate="1" aria-pressed="true">正常</button><button data-rate="1.5" aria-pressed="false">1.5 倍</button></div><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button><button id="sr" aria-pressed="true" hidden>顯示讀音</button><button id="sm" class="go">沒聽懂</button></div></div>
 <div id="src" hidden><label for="q">這一集的聲音</label><input id="q" type="search" enterkeyhint="search" placeholder="單集名稱、Apple Podcasts 連結或音檔網址" autocomplete="off"><button id="qg" class="go">尋找</button><p id="qm" class="sm" role="status">輸入節目和單集名稱，按「尋找」，再從清單選這一集。也可以貼上 Apple Podcasts 連結或音檔網址。</p><div id="hits"></div><label for="af">或選擇手機裡的音檔</label><input id="af" type="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav"></div>
 <div id="lm" hidden><p id="lmsg" role="status" hidden style="margin-bottom:12px"></p><div id="lmb"></div></div>
-<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 26 版）</p><div id="cues"></div></div>
+<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 28 版）</p><div id="cues"></div></div>
 <div class="in" id="alt" hidden style="border-bottom:2px solid var(--line)"><p>影片在這裡載入不了，請換到瀏覽器打開：</p><div class="g"><a class="b go" id="aSa">用 Safari 打開</a><a class="b" id="aCh">用 Chrome 打開</a></div><p class="sm">如果 app 是從主畫面打開的，常會這樣。把圖示重新加到主畫面，並關掉「以網頁 App 打開」，就不會再發生。</p></div>
 <div class="in" id="gen" hidden>
 <h2 style="margin:0;font-size:25px;line-height:1.3">用 Gemini 產生字幕</h2><p id="gti" class="sm"></p>
 <div id="gset"><label for="gk" style="font-weight:700">Gemini API 金鑰</label><input id="gk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" class="fi" placeholder="貼上金鑰"><p class="sm" style="margin-top:8px">金鑰只存在這個瀏覽器，只會傳給 Google。<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:inherit">到 Google AI Studio 取得金鑰</a></p></div>
 <button id="ggo" class="go">開始產生</button><p id="gm" role="status"></p><div class="lb" id="gbar" hidden><i id="gb" style="width:0"></i></div>
 <div id="gres" hidden style="display:grid;gap:12px"><button id="gcp" class="go">複製字幕</button><a class="b" id="gap" target="_blank">打開 app，貼上</a><textarea id="gt" rows="9" class="fi" readonly aria-label="產生的字幕"></textarea></div>
-<details><summary style="min-height:46px;font-weight:700;cursor:pointer">進階設定</summary><div style="display:grid;gap:10px;margin-top:8px"><label for="gmo">Gemini 模型</label><select id="gmo" class="fi"><option value="gemini-flash-latest">Flash 最新版（建議）</option><option value="gemini-pro-latest">Pro 最新版（較準、較慢）</option><option value="gemini-flash-lite-latest">Flash-Lite 最新版（較快）</option></select><button id="gclr">清除金鑰</button></div></details></div>
+<details><summary style="min-height:46px;font-weight:700;cursor:pointer">進階設定</summary><div style="display:grid;gap:10px;margin-top:8px"><label for="gmo">Gemini 模型</label><select id="gmo" class="fi"><option value="gemini-flash-lite-latest">Flash-Lite 最新版（最快，預設）</option><option value="gemini-flash-latest">Flash 最新版（較準、較慢）</option><option value="gemini-pro-latest">Pro 最新版（最準、最慢）</option></select><button id="gclr">清除金鑰</button></div></details></div>
 <div class="in" id="one">
 <p id="msg" role="status" hidden></p>
 <div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
@@ -54,7 +54,7 @@ rt{font-size:.52em;font-weight:500;line-height:1.2;-webkit-user-select:none;user
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 26 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 28 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -140,7 +140,7 @@ function subsOff(){S=pend=null;document.body.classList.remove('subs');$('subs').
 let pend=null,stage='';
 /* the first time a video does not load, try again from the short address by itself; after that, offer a real browser */
 const once=()=>{const k='try-'+v;if(ses(k))return false;ses(k,1);if(!ses(k))return false;away=true;location.reload();return true};
-function elsewhere(){if(pod)return;const u=location.host+location.pathname+'?r=26'+full;$('aSa').href='x-safari-https://'+u;$('aCh').href='googlechromes://'+u;$('alt').hidden=false}
+function elsewhere(){if(pod)return;const u=location.host+location.pathname+'?r=28'+full;$('aSa').href='x-safari-https://'+u;$('aCh').href='googlechromes://'+u;$('alt').hidden=false}
 
 function soon(o,m){pend={o,m};document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;$('cues').textContent='';
   if(ready||pod)return arrive();say('影片載入中，字幕接著就會出現…');setTimeout(()=>{if(pend&&!ready){if(once())return;elsewhere();arrive();say('影片載入太久（'+(stage||'等待 YouTube')+'）。字幕先放出來，請按「重新載入」再試。');$('sp').hidden=false}},14000)}
@@ -372,32 +372,38 @@ const gAsk=(S,E)=>`請聽這支影片${E?`從 ${clock(S)} 到 ${clock(E)} 的部
 - 聽不清楚的字寫 [?]，不要猜。只有音樂或沒有人說話的地方不用寫。
 - 不要標題、編號、說明或 Markdown。`;
 const gErr=(c,t)=>({c,t});
-async function gCall(S,E,plain,on){const key=mem('gkey'),part={fileData:{fileUri:'https://www.youtube.com/watch?v='+gQ.v}};if(E&&!plain)part.videoMetadata={startOffset:Math.floor(S)+'s',endOffset:Math.ceil(E)+'s'};
-  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${$('gmo').value}:streamGenerateContent?alt=sse`,{method:'POST',signal:gCtl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts:[part,{text:gAsk(S,E)}]}],generationConfig:{maxOutputTokens:60000,...(plain?{}:{mediaResolution:'MEDIA_RESOLUTION_LOW'})}})});
+/* one request; lvl 0 = quick thinking and a clipped piece, 1 = without the thinking setting, 2 = the bare request. Gives up when nothing at all has come back for WAIT seconds */
+const WAIT=75;
+async function gCall(S,E,lvl,on){const plain=lvl>1,cc=new AbortController(),out=()=>cc.abort();let zz=0,slow=false;const live=()=>{clearTimeout(zz);zz=setTimeout(()=>{slow=true;cc.abort()},WAIT*1000)};gCtl.signal.addEventListener('abort',out);live();
+  try{return await gCall1(S,E,lvl,plain,cc.signal,live,on)}catch(e){if(slow)throw{slow:1};throw e}finally{clearTimeout(zz);gCtl?.signal.removeEventListener('abort',out)}}
+async function gCall1(S,E,lvl,plain,signal,live,on){const key=mem('gkey'),part={fileData:{fileUri:'https://www.youtube.com/watch?v='+gQ.v}};if(E&&!plain)part.videoMetadata={startOffset:Math.floor(S)+'s',endOffset:Math.ceil(E)+'s'};
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${$('gmo').value}:streamGenerateContent?alt=sse`,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts:[part,{text:gAsk(S,E)}]}],generationConfig:{maxOutputTokens:60000,...(plain?{}:{mediaResolution:'MEDIA_RESOLUTION_LOW'}),...(lvl?{}:{thinkingConfig:{thinkingLevel:'LOW'}})}})});
   if(!r.ok){let j={};try{j=await r.json();if(Array.isArray(j))j=j[0]}catch{}const m=String(j.error?.message||''),d=j.error?.details?.find?.(x=>x.retryDelay)?.retryDelay;throw{status:r.status,m,wait:d?parseFloat(d):0}}
   const rd=r.body.getReader(),dec=new TextDecoder();let b='',t='',end='';for(;;){const{done,value}=await rd.read();b+=done?dec.decode():dec.decode(value,{stream:true});const l=b.split(/\r?\n/);b=done?'':l.pop();
-    for(const x of l){if(!x.startsWith('data:'))continue;let j;try{j=JSON.parse(x.slice(5))}catch{continue}if(j.error)throw{status:j.error.code,m:String(j.error.message||'')};if(j.promptFeedback?.blockReason)end='BLOCK';const c=j.candidates?.[0];for(const p of c?.content?.parts||[])if(p.text&&!p.thought)t+=p.text;if(c?.finishReason)end=c.finishReason;on(t)}
+    for(const x of l){if(!x.startsWith('data:'))continue;let j;try{j=JSON.parse(x.slice(5))}catch{continue}if(j.error)throw{status:j.error.code,m:String(j.error.message||'')};if(j.promptFeedback?.blockReason)end='BLOCK';const c=j.candidates?.[0];for(const p of c?.content?.parts||[])if(p.text&&!p.thought)t+=p.text;live();if(c?.finishReason)end=c.finishReason;on(t)}
     if(done)return{t,end}}}
-const gWhy=e=>{const m=e.m||'';if(e.status===400&&/api.?key/i.test(m)||e.status===401)return'金鑰不正確。請到「進階設定」清除後，重新貼上。';if(e.status===403)return/key|permission/i.test(m)?'這組金鑰沒有權限，或影片不是公開的。':'Gemini 打不開這支影片。影片必須是公開的。';if(e.status===429)return'Gemini 的免費次數暫時用完了。請稍後再按一次，會從停下的地方接著做；也可以在「進階設定」換一個模型。';if(e.status===404)return'找不到這個模型。請在「進階設定」換一個。';if(e.status>=500)return'Gemini 現在太忙。請稍後再按一次，會從停下的地方接著做。';if(e.status===400)return'Gemini 無法讀這支影片。請確認影片是公開的。（'+m.slice(0,120)+'）';return'連線中斷了。再按一次，會從停下的地方接著做。'};
+const gWhy=e=>{const m=e.m||'';if(e.slow)return'Gemini 太久沒有回應。請稍後再按一次，會從停下的地方接著做。';if(e.status===400&&/api.?key/i.test(m)||e.status===401)return'金鑰不正確。請到「進階設定」清除後，重新貼上。';if(e.status===403)return/key|permission/i.test(m)?'這組金鑰沒有權限，或影片不是公開的。':'Gemini 打不開這支影片。影片必須是公開的。';if(e.status===429)return'Gemini 的免費次數暫時用完了。請稍後再按一次，會從停下的地方接著做；也可以在「進階設定」換一個模型。';if(e.status===404)return'找不到這個模型。請在「進階設定」換一個。';if(e.status>=500)return'Gemini 現在太忙。請稍後再按一次，會從停下的地方接著做。';if(e.status===400)return'Gemini 無法讀這支影片。請確認影片是公開的。（'+m.slice(0,120)+'）';return'連線中斷了。再按一次，會從停下的地方接著做。'};
 function gShow(done){const id=gQ.v,t=(ready&&P.getVideoData?.()?.title||'').replace(/\s+/g,' ').trim();$('gt').value=`@@SUB ${id} ${t}\n`+gOut.map(x=>clock(x.t)+'\n'+x.x+(x.z?'\n'+x.z:'')).join('\n');$('gres').hidden=!gOut.length;$('gap').hidden=!gQ.u;$('gap').href=APP+gQ.u+'#paste'}
 let gAt=0;
 async function genRun(){const M=t=>$('gm').textContent=t;if(gCtl){gCtl.abort();return}
   const k=$('gk').value.trim();if(!k)return M('請先貼上 Gemini API 金鑰。');if(!/^[\w.-]{20,}$/.test(k))return M('這看起來不是金鑰，請再複製一次。');mem('gkey',k);
   if(gAt.v!==gQ.v)gAt={v:gQ.v,s:0};if(gAt.done){gAt={v:gQ.v,s:0};gOut=[]}
-  const me=gCtl=new AbortController(),STEP=480,end=gDur||0;$('ggo').textContent='停止';$('ggo').classList.remove('go');$('gbar').hidden=!end;let plain=false,err=null,tries=0,empty=0;
+  const me=gCtl=new AbortController(),end=gDur||0;let lvl=0,swap=false,at0=Date.now(),msg='',lock=null;const MM=t=>{msg=t;at0=Date.now();tick()},tick=()=>{const n=Math.round((Date.now()-at0)/1000);M(msg+(n>4?`（等了 ${n} 秒）`:''))},tz=setInterval(()=>{if(msg)tick()},1000);try{lock=await navigator.wakeLock?.request('screen')}catch{}
+  $('ggo').textContent='停止';$('ggo').classList.remove('go');$('gbar').hidden=!end;let err=null,tries=0,empty=0;
   const prog=x=>{if(end)$('gb').style.width=Math.min(100,x/end*100)+'%'};
-  try{while(!end||gAt.s<end-2){const S=gAt.s,E=end?(end-S<STEP*1.4?end:S+STEP):0,had=gOut.length;M(end?`正在聽 ${clock(S)}–${clock(E)}，全長 ${clock(end)}。請不要關掉這一頁。`:'正在聽影片。請不要關掉這一頁。');prog(S);
-      let r,part='';try{r=await gCall(S,plain?0:E,plain,t=>{part=t;const l=gParse(t,S,E||1e6);if(l.length){prog(l.at(-1).t);M(`已寫出 ${had+l.length} 句（到 ${clock(l.at(-1).t)}${end?'／'+clock(end):''}）。請不要關掉這一頁。`)}})}
+  try{while(!end||gAt.s<end-2){const S=gAt.s,STEP=S?240:120,E=lvl<2&&end?(end-S<STEP*1.4?end:S+STEP):0,had=gOut.length;MM(E?`Gemini 正在聽 ${clock(S)}–${clock(E)}，全長 ${clock(end)}。請讓螢幕開著。`:'Gemini 正在聽整支影片。請讓螢幕開著。');prog(S);
+      let r,part='';try{r=await gCall(S,E,lvl,t=>{part=t;const l=gParse(t,S,E||1e6);if(l.length){prog(l.at(-1).t);MM(`已寫出 ${had+l.length} 句，到 ${clock(l.at(-1).t)}${end?'／'+clock(end):''}。請讓螢幕開著。`)}})}
       catch(e){if(me.signal.aborted)throw e;const l=gParse(part,S,E||1e6);
         if(l.length>3){l.pop();gOut.push(...l);gAt.s=l.at(-1).t+1;gShow()}
-        if(e.status===400&&!plain&&!/api.?key/i.test(e.m||'')&&!S){plain=true;continue}
-        if((e.status===429&&e.wait<70||e.status>=500||!e.status)&&tries++<3){const w=Math.max(5,Math.ceil(e.wait||tries*8));M(`Gemini 要求等一下，${w} 秒後自動繼續…`);await new Promise((ok,no)=>{const z=setTimeout(ok,w*1000);me.signal.addEventListener('abort',()=>{clearTimeout(z);no(e)})});continue}throw e}
+        if(e.status===400&&lvl<(S?1:2)&&!/api.?key/i.test(e.m||'')){lvl++;continue}
+        if(e.slow&&l.length<4){if(!swap){swap=true;const q='gemini-flash-lite-latest';$('gmo').value=$('gmo').value===q?'gemini-flash-latest':q;pop('Gemini 太久沒有回應，改用另一個模型。');continue}throw e}if(e.slow)continue;
+        if((e.status===429&&e.wait<70||e.status>=500||!e.status)&&tries++<3){const w=Math.max(5,Math.ceil(e.wait||tries*8));msg='';M(`Gemini 要求等一下，${w} 秒後自動繼續…`);await new Promise((ok,no)=>{const z=setTimeout(ok,w*1000);me.signal.addEventListener('abort',()=>{clearTimeout(z);no(e)})});continue}throw e}
       const l=gParse(r.t,S,E||1e6),cut=r.end==='MAX_TOKENS';if(cut&&l.length>1)l.pop();gOut.push(...l);
       if(/SAFETY|RECITATION|BLOCK|PROHIBITED/.test(r.end)&&!l.length)empty++;
       if(!l.length&&!r.t.trim()&&r.end!=='STOP'&&!E)throw{status:0};
       tries=0;if(cut&&l.length)gAt.s=l.at(-1).t+1;else if(!E){gAt.s=1e9;gShow();break}else gAt.s=E;gShow()}
     gAt.done=1;prog(end)}catch(e){err=me.signal.aborted?'stop':e}
-  gCtl=null;$('ggo').classList.add('go');gShow();if(gAt.done)$('gset').hidden=true;$('ggo').textContent=gAt.done?'重新產生':gAt.s?'接著產生':'開始產生';
+  clearInterval(tz);msg='';try{lock?.release()}catch{}gCtl=null;$('ggo').classList.add('go');gShow();if(gAt.done)$('gset').hidden=true;$('ggo').textContent=gAt.done?'重新產生':gAt.s?'接著產生':'開始產生';
   M(err==='stop'?'已停止。'+(gOut.length?'再按一次會接著做。':''):err?gWhy(err):!gOut.length?(empty?'Gemini 拒絕寫出這支影片的內容，請換一支。':'沒有聽到說話的內容。'):`完成，共 ${gOut.length} 句。${empty?`有 ${empty} 段 Gemini 沒有寫出來。`:''}按「複製字幕」，回到 app 按「加入」，貼進字幕欄。`);
   if(err&&err.status===400&&/api.?key/i.test(err.m||''))$('gset').hidden=false}
 $('ggo').onclick=genRun;$('gmo').onchange=()=>mem('gmodel',$('gmo').value);$('gclr').onclick=()=>{mem('gkey',null);$('gk').value='';$('gset').hidden=false;$('gm').textContent='已清除金鑰。'};
