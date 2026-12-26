@@ -38,7 +38,7 @@ body:not(.lm):not(.syn) .hide .cue:not(.see) :is(b,i){filter:blur(8px)}#cues{tou
 <div id="top"><div id="box"><div id="p"></div><div id="pod" hidden><p id="pt"></p><audio id="au" controls preload="metadata"></audio><div class="g" id="pr"><button id="px">更換音檔</button><button id="po" aria-pressed="false">字幕對不上</button></div></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><div class="g3" role="group" aria-label="播放速度" style="grid-column:1/-1"><button data-rate="0.75" aria-pressed="false">慢速</button><button data-rate="1" aria-pressed="true">正常</button><button data-rate="1.5" aria-pressed="false">1.5 倍</button></div><button id="sh">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button><button id="sr" aria-pressed="true" hidden>顯示讀音</button></div></div>
 <div id="src" hidden><label for="q">這一集的聲音</label><input id="q" type="search" enterkeyhint="search" placeholder="單集名稱、Apple Podcasts 連結或音檔網址" autocomplete="off"><button id="qg" class="go">尋找</button><p id="qm" class="sm" role="status">輸入節目和單集名稱，按「尋找」，再從清單選這一集。也可以貼上 Apple Podcasts 連結或音檔網址。</p><div id="hits"></div><label for="af">或選擇手機裡的音檔</label><input id="af" type="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav"></div>
 <div id="lm" hidden><p id="lmsg" role="status" hidden style="margin-bottom:12px"></p><div id="lmb"></div></div>
-<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">字幕先遮住。點一句，會從那裡再播一次。聽不懂時，連點兩下，就會顯示原文和中文。畫面會自動跟著正在播的句子；你往前往後翻的時候會先停住，停手 4 秒後再跟上。想之後再練，按左邊的「＋加入」：前後約一分鐘會放進聽力練習（左邊有紅線的部分），這一句也會加入不熟句。<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語。（第 35 版）</p><div id="cues"></div></div>
+<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">字幕先遮住。點一句，會從那裡再播一次。聽不懂時，連點兩下，就會顯示原文和中文。畫面會自動跟著正在播的句子；你往前往後翻的時候會先停住，停手 4 秒後再跟上。想之後再練，按左邊的「＋加入」：前後約一分鐘會放進聽力練習（左邊有紅線的部分），這一句也會加入不熟句。<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語。（第 36 版）</p><div id="cues"></div></div>
 <div class="in" id="alt" hidden style="border-bottom:2px solid var(--line)"><p>影片在這裡載入不了，請換到瀏覽器打開：</p><div class="g"><a class="b go" id="aSa">用 Safari 打開</a><a class="b" id="aCh">用 Chrome 打開</a></div><p class="sm">如果 app 是從主畫面打開的，常會這樣。把圖示重新加到主畫面，並關掉「以網頁 App 打開」，就不會再發生。</p></div>
 <div class="in" id="gen" hidden>
 <h2 style="margin:0;font-size:25px;line-height:1.3">用 Gemini 產生字幕</h2><div id="gau"><label for="gqi" style="font-weight:700">Apple Podcasts 連結，或節目和單集名稱</label><input id="gqi" type="search" enterkeyhint="search" class="fi" autocomplete="off"><button id="gqg" style="width:100%;margin-top:10px">尋找</button><p id="gqm" class="sm" role="status" style="margin-top:8px" hidden></p><a class="b" id="gdl" target="_blank" rel="noopener noreferrer" style="margin-top:8px" hidden>下載音檔</a><div id="gqh"></div><label for="gaf" style="font-weight:700;display:block;margin-top:18px">或選擇手機裡的音檔（MP3 最好）</label><input id="gaf" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" class="fi" style="padding:10px 14px"></div><p id="gti" class="sm"></p><div id="gan" hidden><label for="gnm" style="font-weight:700">名稱</label><input id="gnm" type="text" class="fi" autocomplete="off"></div>
@@ -54,7 +54,7 @@ body:not(.lm):not(.syn) .hide .cue:not(.see) :is(b,i){filter:blur(8px)}#cues{tou
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 35 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 36 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -140,7 +140,7 @@ function subsOff(){S=pend=null;document.body.classList.remove('subs');$('subs').
 let pend=null,stage='';
 /* the first time a video does not load, try again from the short address by itself; after that, offer a real browser */
 const once=()=>{const k='try-'+v;if(ses(k))return false;ses(k,1);if(!ses(k))return false;away=true;location.reload();return true};
-function elsewhere(){if(pod)return;const u=location.host+location.pathname+'?r=35'+full;$('aSa').href='x-safari-https://'+u;$('aCh').href='googlechromes://'+u;$('alt').hidden=false}
+function elsewhere(){if(pod)return;const u=location.host+location.pathname+'?r=36'+full;$('aSa').href='x-safari-https://'+u;$('aCh').href='googlechromes://'+u;$('alt').hidden=false}
 
 function soon(o,m){pend={o,m};document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;$('cues').textContent='';
   if(ready||pod)return arrive();say('影片載入中，字幕接著就會出現…');setTimeout(()=>{if(pend&&!ready){if(once())return;elsewhere();arrive();say('影片載入太久（'+(stage||'等待 YouTube')+'）。字幕先放出來，請按「重新載入」再試。');$('sp').hidden=false}},14000)}
@@ -154,7 +154,7 @@ function subsOn(o){S=o;nowN=-1;L=o.x.split('\n').map(l=>{const[a,x,z,f]=l.split(
   try{bag=JSON.parse(localStorage.getItem('fx-bag-'+o.i)||'[]')}catch{bag=[]}bagUi();cueUi()}
 let tap1={n:-1,t:0};
 const cueEl=n=>$('cues').children[n];
-function cueUi(){if(ready)$('sp').hidden=true;if(!S||!ready)return;let n=P.getCurrentTime?.()||0;if(aim&&n<aim.x&&n>aim.x-12)n=aim.x;let k=-1;while(k+1<L.length&&L[k+1].t<=n+.25)k++;if(k===nowN)return;
+function cueUi(){if(ready)$('sp').hidden=true;if(!S||!ready)return;let n=P.getCurrentTime?.()||0;if(aim&&n<aim.x&&n>aim.x-12)n=aim.x;let k=-1;while(k+1<L.length&&L[k+1].t<=n+.25)k++;if(lm&&lineN>=0&&L[lineN]&&n>L[lineN].t-1&&n<stopOf(lineN)+.3)k=lineN;if(k===nowN)return;
   cueEl(nowN)?.classList.remove('now');nowN=k;const el=cueEl(k);if(!el)return;el.classList.add('now');if((!lm||(lm.k===6||lm.k===7)&&run&&(lm.to||lm.tz))&&Date.now()>still&&!pick)follow()}
 function follow(){const k=nowN,el=cueEl(k);if(!el)return;{const go=()=>{const d=el.getBoundingClientRect().top-$('top').getBoundingClientRect().bottom-6,far=Math.abs(d)>1500;if(Math.abs(d)>2)scrollTo({top:scrollY+d,behavior:far?'auto':'smooth'});return far};if(go())for(const w of[150,500])setTimeout(()=>{if(nowN===k&&Date.now()>still)go()},w)}}
 setInterval(()=>{if(!S)return;cueUi();if(still&&Date.now()>still&&!pick&&!hold&&!syncing&&ready&&P.getPlayerState?.()===1&&(!lm||(lm.k===6||lm.k===7)&&run)){still=0;follow()}},200);
@@ -262,7 +262,8 @@ function lmStart(){if(!L.length)return;let o={};try{o=JSON.parse(mem('lis-'+v)||
 function lmOff(){halt();lm=null;lis='';rate=1;rateUi();if(ready)P.setPlaybackRate(1);document.body.classList.remove('lm','lmt');$('cues').classList.remove('noo');$('lm').hidden=true;$('lmb').innerHTML='';$('cues').querySelectorAll('.in1').forEach(e=>e.classList.remove('in1'));still=0;nowN=-1}
 function halt(){run=null;if(ready)P.pauseVideo()}
 /* play from a to b, then stop and report; the time read just after a jump can still be the old one, so wait until it is inside */
-function playTo(a,b,cb,q=1){if(!ready){say(pod?'請先選這一集的聲音。':'影片還在載入，請稍等一下。');return}rate=q;rateUi();free=true;run={a,b,cb,seen:false,at:Date.now(),again:0};from(a)}
+let lineN=-1;
+function playTo(a,b,cb,q=1){lineN=-1;if(!ready){say(pod?'請先選這一集的聲音。':'影片還在載入，請稍等一下。');return}rate=q;rateUi();free=true;run={a,b,cb,seen:false,at:Date.now(),again:0};from(a)}
 setInterval(()=>{if(!run||!ready)return;const st=P.getPlayerState?.(),n=P.getCurrentTime();if(!run.seen){if(st===1&&n>=run.a-1&&n<run.b)run.seen=true;else if(st===2&&run.again<3&&Date.now()-run.at>1500*(run.again+1)){run.again++;P.playVideo()}if(!run.seen)return}
   if(n>=run.b-.05||st===0){const r=run;run=null;P.pauseVideo();r.cb?.()}},100);
 const segE=()=>stopOf(lm.e-1),uE=u=>stopOf(u.b);
@@ -286,7 +287,7 @@ function lmUi(m=''){const k=lm.k,u=lm.u?.[k===4?lm.sh[lm.n]:lm.n],end=L[L.length
 const lmTx=()=>`<div class="g"><button data-l="to" aria-pressed="${!!lm.to}">${lm.to?'隱藏':'顯示'}原文</button><button data-l="tz" aria-pressed="${!!lm.tz}">${lm.tz?'隱藏':'顯示'}譯文</button></div>`;
 function lmCues(){const on=new Set();for(const[i,u]of lm.u.entries())if(!lm.b.length||lm.all||lm.b.includes(i))for(let n=u.a;n<=u.b;n++)on.add(n);[...$('cues').children].forEach((e,n)=>e.classList.toggle('in1',on.has(n)));zhUi(L.some(x=>x.z))}
 const lmCode=()=>APP+S.u+'#'+lmRaw(),lmRaw=()=>`lis-${S.i}-${Math.round(lm.d)}-m${mkGet().map(Math.round).join('x')}-g${sgGet().map(x=>x.join('x')).join('z')}-n${lm.id??=Date.now().toString(36)}-v${lm.ver||0}-c${lm.c||0}`+(bag.length?'-'+code(bag):'');
-function lmLine(n){const u=lm.u.find(u=>n>=u.a&&n<=u.b);if(u)playTo(L[u.a].t,uE(u),null,lm.sl?.75:1)}
+function lmLine(n){if(!L[n])return;playTo(L[n].t,stopOf(n),null,lm.sl?.75:1);lineN=n;cueUi()}
 const lmU=q=>{const u=lm.u[lm.k===4?lm.sh[lm.n]:lm.n];playTo(L[u.a].t,uE(u),()=>{if(lm?.k===4)lmUi('you')},q)};
 $('lmb').addEventListener('click',async ev=>{const b=ev.target.closest('[data-l],#lgo');if(!b||!lm)return;if(b.id==='lgo'){setTimeout(()=>{if(lm){lm.id=null;lm.c=0;lm.any=0}},900);if(bag.length)setTimeout(()=>{bag=[];bagUi()},800);return}const c=b.dataset.l,k=lm.k;if(xClick(c))return;
   if(c==='quit')return lmOff();if(c.startsWith('len')){lm.len=+c[3];mem('llen',c[3]);lm.old=null;return lmUi()}
