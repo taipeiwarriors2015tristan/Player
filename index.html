@@ -24,7 +24,7 @@ button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{o
 .subs #box{width:min(100%,calc(44vh*16/9));margin:auto}#bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;border-bottom:2px solid var(--line)}#bar button{padding:4px 6px;min-height:46px;font-size:17px}
 rt{font-size:.52em;font-weight:500;line-height:1.2;-webkit-user-select:none;user-select:none}rt::before{content:attr(data-r)}.nofr rt{display:none}:lang(ja){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif}#sm,.big{background:#c21f2f!important;border-color:#c21f2f!important;color:#fff!important}#cues{padding:8px 0 45vh}.cue{content-visibility:auto;contain-intrinsic-size:auto 110px;padding:12px 20px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;border-left:6px solid transparent;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.cue small{color:var(--soft);font-size:15px;padding-top:5px;display:block}.cue .l{grid-row:1/span 2;display:grid;gap:6px;align-content:start;justify-items:start}.cue .add{min-height:40px;padding:2px 10px;font-size:15px;border-width:1.5px;border-radius:20px}.cue .add.got{background:var(--ink);color:var(--bg)}.cue b{font-weight:500;font-size:23px;line-height:1.45;overflow-wrap:anywhere}.cue i{grid-column:2;font-style:normal;color:var(--soft)}
 .cue.now{border-color:var(--ink);background:light-dark(#fff0b8,#24304a)}.cue.now b{font-weight:800}
-.hide .cue b,.hide .cue i{filter:blur(8px)}#cues:not(.zh) i{display:none}#cues.noo b{display:none}#cues.noo i{grid-column:2;font-size:20px;color:var(--ink)}
+body:not(.lm):not(.syn) .hide .cue:not(.see) :is(b,i){filter:blur(8px)}#cues:not(.zh) i{display:none}#cues.noo b{display:none}#cues.noo i{grid-column:2;font-size:20px;color:var(--ink)}
 .w.on{--h:light-dark(#111,#fff);background:var(--h);color:light-dark(#fff,#111);box-shadow:0 0 0 4px var(--h)}.w.got{text-decoration:underline 3px;text-underline-offset:5px}
 #bk{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;gap:10px;z-index:3}#bk button,#bk a{border-color:currentColor;color:inherit}#bl{display:flex;flex-wrap:wrap;gap:8px;max-height:24vh;overflow:auto}#bl button{min-height:44px;padding:2px 14px;font-size:17px}
 #say2{position:fixed;inset:auto 16px 20px;max-width:560px;margin:auto;padding:14px 18px;border-radius:14px;background:var(--ink);color:var(--bg);z-index:4}
@@ -35,10 +35,10 @@ rt{font-size:.52em;font-weight:500;line-height:1.2;-webkit-user-select:none;user
 </head>
 <body>
 <main>
-<div id="top"><div id="box"><div id="p"></div><div id="pod" hidden><p id="pt"></p><audio id="au" controls preload="metadata"></audio><div class="g" id="pr"><button id="px">更換音檔</button><button id="po" aria-pressed="false">字幕對不上</button></div></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><div class="g3" role="group" aria-label="播放速度" style="grid-column:1/-1"><button data-rate="0.75" aria-pressed="false">慢速</button><button data-rate="1" aria-pressed="true">正常</button><button data-rate="1.5" aria-pressed="false">1.5 倍</button></div><button id="sh" aria-pressed="false">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button><button id="sr" aria-pressed="true" hidden>顯示讀音</button><button id="sm" class="go">沒聽懂</button></div></div>
+<div id="top"><div id="box"><div id="p"></div><div id="pod" hidden><p id="pt"></p><audio id="au" controls preload="metadata"></audio><div class="g" id="pr"><button id="px">更換音檔</button><button id="po" aria-pressed="false">字幕對不上</button></div></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><div class="g3" role="group" aria-label="播放速度" style="grid-column:1/-1"><button data-rate="0.75" aria-pressed="false">慢速</button><button data-rate="1" aria-pressed="true">正常</button><button data-rate="1.5" aria-pressed="false">1.5 倍</button></div><button id="sh">遮住字幕</button><button id="sz" aria-pressed="false">顯示中文</button><button id="sr" aria-pressed="true" hidden>顯示讀音</button><button id="sm" class="go">沒聽懂</button></div></div>
 <div id="src" hidden><label for="q">這一集的聲音</label><input id="q" type="search" enterkeyhint="search" placeholder="單集名稱、Apple Podcasts 連結或音檔網址" autocomplete="off"><button id="qg" class="go">尋找</button><p id="qm" class="sm" role="status">輸入節目和單集名稱，按「尋找」，再從清單選這一集。也可以貼上 Apple Podcasts 連結或音檔網址。</p><div id="hits"></div><label for="af">或選擇手機裡的音檔</label><input id="af" type="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav"></div>
 <div id="lm" hidden><p id="lmsg" role="status" hidden style="margin-bottom:12px"></p><div id="lmb"></div></div>
-<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">點一句就從那裡播，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 31 版）</p><div id="cues"></div></div>
+<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">字幕先遮住。聽不懂時，點那一句就會顯示，並從那裡再播一次，<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語，按「＋整句」就加入整句。（第 32 版）</p><div id="cues"></div></div>
 <div class="in" id="alt" hidden style="border-bottom:2px solid var(--line)"><p>影片在這裡載入不了，請換到瀏覽器打開：</p><div class="g"><a class="b go" id="aSa">用 Safari 打開</a><a class="b" id="aCh">用 Chrome 打開</a></div><p class="sm">如果 app 是從主畫面打開的，常會這樣。把圖示重新加到主畫面，並關掉「以網頁 App 打開」，就不會再發生。</p></div>
 <div class="in" id="gen" hidden>
 <h2 style="margin:0;font-size:25px;line-height:1.3">用 Gemini 產生字幕</h2><div id="gau"><label for="gqi" style="font-weight:700">Apple Podcasts 連結，或節目和單集名稱</label><input id="gqi" type="search" enterkeyhint="search" class="fi" autocomplete="off"><button id="gqg" style="width:100%;margin-top:10px">尋找</button><p id="gqm" class="sm" role="status" style="margin-top:8px" hidden></p><a class="b" id="gdl" target="_blank" rel="noopener noreferrer" style="margin-top:8px" hidden>下載音檔</a><div id="gqh"></div><label for="gaf" style="font-weight:700;display:block;margin-top:18px">或選擇手機裡的音檔（MP3 最好）</label><input id="gaf" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" class="fi" style="padding:10px 14px"></div><p id="gti" class="sm"></p><div id="gan" hidden><label for="gnm" style="font-weight:700">名稱</label><input id="gnm" type="text" class="fi" autocomplete="off"></div>
@@ -54,7 +54,7 @@ rt{font-size:.52em;font-weight:500;line-height:1.2;-webkit-user-select:none;user
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 31 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 32 版）</p>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -140,14 +140,14 @@ function subsOff(){S=pend=null;document.body.classList.remove('subs');$('subs').
 let pend=null,stage='';
 /* the first time a video does not load, try again from the short address by itself; after that, offer a real browser */
 const once=()=>{const k='try-'+v;if(ses(k))return false;ses(k,1);if(!ses(k))return false;away=true;location.reload();return true};
-function elsewhere(){if(pod)return;const u=location.host+location.pathname+'?r=31'+full;$('aSa').href='x-safari-https://'+u;$('aCh').href='googlechromes://'+u;$('alt').hidden=false}
+function elsewhere(){if(pod)return;const u=location.host+location.pathname+'?r=32'+full;$('aSa').href='x-safari-https://'+u;$('aCh').href='googlechromes://'+u;$('alt').hidden=false}
 
 function soon(o,m){pend={o,m};document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;$('cues').textContent='';
   if(ready||pod)return arrive();say('影片載入中，字幕接著就會出現…');setTimeout(()=>{if(pend&&!ready){if(once())return;elsewhere();arrive();say('影片載入太久（'+(stage||'等待 YouTube')+'）。字幕先放出來，請按「重新載入」再試。');$('sp').hidden=false}},14000)}
 function arrive(){const p=pend;pend=null;if(p){subsOn(p.o);if(p.m)more(p.m);if(lis)xOpen()}}
 function subsOn(o){S=o;nowN=-1;L=o.x.split('\n').map(l=>{const[a,x,z,f]=l.split('\t');return{t:+a,x:x||'',z:z||'',f:f&&unfu(f)===x?f:''}}).filter(x=>x.t>=0);
   document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;zhUi(L.some(x=>x.z)&&(()=>{try{return localStorage.getItem('fx-zh')!=='0'}catch{return true}})());
-  $('cues').lang=o.g;$('sr').hidden=!L.some(x=>x.f);frUi();$('cues').textContent='';const mine=L;let k=0;
+  $('cues').lang=o.g;veil(true);$('sr').hidden=!L.some(x=>x.f);frUi();$('cues').textContent='';const mine=L;let k=0;
   /* a few lines at a time, so that a long video never makes the phone wait */
   const put=()=>{if(L!==mine)return;let h='';const z=Math.min(L.length,k+25);for(;k<z;k++){const x=L[k];h+=`<div class="cue" data-n="${k}"><div class="l"><small>${clock(x.t)}</small><button class="add" data-a="${k}" aria-label="整句加入不熟">＋整句</button></div><b>${spans(x.x,x.f)}</b>${x.z?`<i lang="zh-Hant">${esc(x.z)}</i>`:''}</div>`}
     $('cues').insertAdjacentHTML('beforeend',h);if(k<L.length)setTimeout(put,30);else{bagUi();$('cues').querySelectorAll('.now').forEach(e=>e.classList.remove('now'));nowN=-1;cueUi()}};put();
@@ -159,7 +159,8 @@ setInterval(()=>{if(S)cueUi()},200);
 for(const n of['touchmove','wheel'])addEventListener(n,()=>{still=Date.now()+5000},{passive:true});
 const play=x=>{free=true;if(x!=null&&ready){still=0;from(x)}else if(ready){say('');P.setPlaybackRate(rate);P.playVideo()}else say(pod?'請先在上面選這一集的聲音。':'影片還在載入，請稍等一下。')};
 $('sp').onclick=()=>location.reload();
-$('sh').onclick=()=>$('sh').setAttribute('aria-pressed',$('cues').classList.toggle('hide'));const zhUi=x=>{$('cues').classList.toggle('zh',x);$('sz').setAttribute('aria-pressed',x)};$('sz').onclick=()=>{const x=!$('cues').classList.contains('zh');if(x&&!L.some(y=>y.z))return pop('還沒有中文。請回 app 按「準備中文字幕」，再重新打開影片。');zhUi(x);keep('zh',x)};
+const veil=x=>{$('cues').classList.toggle('hide',x);$('cues').querySelectorAll('.see').forEach(e=>e.classList.remove('see'));$('sh').textContent=x?'全部顯示':'遮住字幕'},veiled=c=>!!c&&!lm&&!syncing&&$('cues').classList.contains('hide')&&!c.classList.contains('see');$('sh').onclick=()=>veil(!$('cues').classList.contains('hide'));
+const zhUi=x=>{$('cues').classList.toggle('zh',x);$('sz').setAttribute('aria-pressed',x)};$('sz').onclick=()=>{const x=!$('cues').classList.contains('zh');if(x&&!L.some(y=>y.z))return pop('還沒有中文。請回 app 按「準備中文字幕」，再重新打開影片。');zhUi(x);keep('zh',x)};
 const frOn=()=>{try{return localStorage.getItem('fx-fr')!=='0'}catch{return true}},frUi=()=>{const x=frOn();document.body.classList.toggle('nofr',!x);$('sr').setAttribute('aria-pressed',x);$('sm').style.gridColumn=$('sr').hidden?'':'1/-1'};$('sr').onclick=()=>{keep('fr',!frOn());frUi()};
 $('whole').onclick=()=>{const o=stored();if(o){free=true;subsOn(o)}};
 let hush=0;function pop(x){$('say2').textContent=x;$('say2').hidden=false;$('say2').style.bottom=$('bk').hidden?'20px':$('bk').offsetHeight+12+'px';clearTimeout(hush);hush=setTimeout(()=>$('say2').hidden=true,3500)}
@@ -177,13 +178,13 @@ $('bgo').onclick=()=>{const sent=bag;setTimeout(()=>{bag=[];bagUi();pop('已送�
 $('bcp').onclick=async()=>{const k=code(bag);try{await navigator.clipboard.writeText(k);pop('已複製。到 app 按「加入內容」，貼上後按下方的按鈕。')}catch{prompt('請複製這串文字，貼到 app 的「加入內容」：',k)}};
 /* press and hold a word, slide for a phrase; a short tap plays from that line */
 const drop=()=>{if(hold){clearTimeout(hold.z);hold.e.classList.remove('on');hold=null}},ws=c=>[...c.querySelectorAll('.w')],paint=p=>ws(p.c).forEach((e,i)=>e.classList.toggle('on',i>=p.a&&i<=p.b));
-$('cues').addEventListener('pointerdown',e=>{drop();eaten=0;const w=e.target.closest('.w');if(!w||e.button)return;w.classList.add('on');hold={e:w,x:e.clientX,y:e.clientY,z:setTimeout(()=>{const c=w.closest('.cue'),i=ws(c).indexOf(w);drop();pick={c,i,a:i,b:i};paint(pick);eaten=Date.now()+6e4;if(ready)P.pauseVideo();try{navigator.vibrate?.(30)}catch{}},450)}});
+$('cues').addEventListener('pointerdown',e=>{drop();eaten=0;const w=e.target.closest('.w');if(!w||e.button||veiled(w.closest('.cue')))return;w.classList.add('on');hold={e:w,x:e.clientX,y:e.clientY,z:setTimeout(()=>{const c=w.closest('.cue'),i=ws(c).indexOf(w);drop();pick={c,i,a:i,b:i};paint(pick);eaten=Date.now()+6e4;if(ready)P.pauseVideo();try{navigator.vibrate?.(30)}catch{}},450)}});
 document.addEventListener('pointermove',e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10)drop();if(pick){const w=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.w');if(w&&pick.c.contains(w)){const j=ws(pick.c).indexOf(w);pick.a=Math.min(pick.i,j);pick.b=Math.max(pick.i,j);paint(pick)}}});
 document.addEventListener('touchmove',e=>{if(pick&&e.cancelable)e.preventDefault()},{passive:false});addEventListener('scroll',drop,{passive:true});
 for(const n of['pointerup','pointercancel'])document.addEventListener(n,()=>{drop();if(eaten)eaten=Date.now()+250;if(!pick)return;const p=pick;pick=null;const l=ws(p.c);l.forEach(e=>e.classList.remove('on'));if(n==='pointercancel')return;
   if(p.b-p.a>11)return pop('選得太長了，請選 12 個字以內，或按「＋整句」。');const g=document.createRange();g.setStartBefore(l[p.a]);g.setEndAfter(l[p.b]);add(p.c.dataset.n+'x'+p.a+'x'+p.b,g.toString())});
 $('cues').addEventListener('contextmenu',e=>e.preventDefault());
-$('cues').addEventListener('click',e=>{if(eaten&&Date.now()<eaten){eaten=0;return}const a=e.target.closest('.add');if(a){const n=+a.dataset.a;if(ready)P.pauseVideo();return add(n+'s',L[n].x)}const c=e.target.closest('.cue');if(c&&syncing)return syncTo(L[+c.dataset.n].t);if(c&&lm)return lmLine(+c.dataset.n);if(c)play(L[+c.dataset.n].t)});
+$('cues').addEventListener('click',e=>{if(eaten&&Date.now()<eaten){eaten=0;return}const vc=e.target.closest('.cue');if(veiled(vc))vc.classList.add('see');const a=e.target.closest('.add');if(a){const n=+a.dataset.a;if(ready)P.pauseVideo();return add(n+'s',L[n].x)}const c=e.target.closest('.cue');if(c&&syncing)return syncTo(L[+c.dataset.n].t);if(c&&lm)return lmLine(+c.dataset.n);if(c)play(L[+c.dataset.n].t)});
 function text(s,z=''){$('s').textContent=s;$('z').textContent=z;$('both').hidden=true;$('show').hidden=!s;$('show').textContent=z?'顯示原句和翻譯':'顯示原句';
   $('nav').hidden=list.length<2;$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;$('next').textContent=list.length>1?`下一句 ${at+1}/${list.length}`:'下一句'}
 function go(n){const x=list[at+n];if(!x)return;at+=n;t=x.t;e=x.e;free=false;text(x.s,x.z);from(t)}
@@ -233,7 +234,7 @@ $('qg').onclick=()=>look($('q').value);$('q').onkeydown=e=>{if(e.key==='Enter'&&
 $('af').onchange=async()=>{const f=$('af').files[0];if(!f)return;if(blob)URL.revokeObjectURL(blob);blob=URL.createObjectURL(f);mem('aud-'+v,null);setOff(0);audio(blob,true);try{await idb(s=>s.put(f,v))}catch{pop('這個瀏覽器存不下音檔，下次要再選一次。')}};
 $('px').onclick=()=>{const h=!$('src').hidden;$('src').hidden=h;if(!h){if(ready)P.pauseVideo();scrollTo(0,0)}};
 /* the recording may carry adverts that the transcript lacks: the person taps the line being heard */
-const syncUi=x=>{syncing=x;$('po').setAttribute('aria-pressed',x);$('po').textContent=x?'取消對時':'字幕對不上'};
+const syncUi=x=>{syncing=x;document.body.classList.toggle('syn',x);$('po').setAttribute('aria-pressed',x);$('po').textContent=x?'取消對時':'字幕對不上'};
 $('po').onclick=()=>{if(!ready)return say('請先在上面選這一集的聲音。');if(!S)return pop('請先打開整集字幕，再對時。');if(lm)return pop('對時要看字幕。請先按「結束」或「改看完整字幕」。');syncUi(!syncing);if(syncing){still=Date.now()+6e5;P.playVideo();say('請聽著，一聽到某一句開始，就點那一句。')}else{still=0;say('')}};
 function syncTo(x){setOff(au.currentTime-x);syncUi(false);still=0;nowN=-1;say('');cueUi();pop('已對好。聲音和字幕會從這裡對齊。')}
 async function podStart(){P=AP;$('q').value=pod.n;
