@@ -38,7 +38,7 @@ body:not(.lm):not(.syn) .hide .cue:not(.see) :is(b,i){filter:blur(8px)}#b4{displ
 <div id="top"><div id="box"><div id="p"></div><div id="pod" hidden><p id="pt"></p><audio id="au" controls preload="metadata"></audio><div class="g" id="pr"><button id="px">更換音檔</button><button id="po" aria-pressed="false">字幕對不上</button></div></div></div><div id="bar" hidden><button id="sp" class="go" hidden style="grid-column:1/-1">重新載入</button><label class="sel"><small>速度</small><b id="vT">正常</b><select id="vS" aria-label="播放速度"><option value="0.5">0.5 倍</option><option value="0.75">0.75 倍</option><option value="1" selected>正常</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option></select></label><label class="sel"><small>顯示</small><b id="dT">隱藏</b><select id="dS" aria-label="字幕顯示"><option value="x">原文</option><option value="z">譯文</option><option value="b">原文／譯文</option><option value="h" selected>隱藏</option></select></label><button id="sd" aria-pressed="false">跟讀</button><div id="sdr" hidden><div class="g3"><button data-sd="-1">上一句</button><button data-sd="0">再練一次</button><button data-sd="1" class="go">下一句</button></div><div id="sdl"><p id="sdm" class="sm" role="status"></p><button id="sdt" aria-expanded="false">調整停點</button></div><div class="g" id="sdv" style="margin-top:8px" hidden><button id="sdb" data-mv="-0.4">早 0.4 秒停</button><button id="sda" data-mv="0.4">晚 0.4 秒停</button></div></div></div></div>
 <div id="src" hidden><label for="q">這一集的聲音</label><input id="q" type="search" enterkeyhint="search" placeholder="單集名稱、Apple Podcasts 連結或音檔網址" autocomplete="off"><button id="qg" class="go">尋找</button><p id="qm" class="sm" role="status">輸入節目和單集名稱，按「尋找」，再從清單選這一集。也可以貼上 Apple Podcasts 連結或音檔網址。</p><div id="hits"></div><label for="af">或選擇手機裡的音檔</label><input id="af" type="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav"></div>
 <div id="lm" hidden><p id="lmsg" role="status" hidden style="margin-bottom:12px"></p><div id="lmb"></div></div>
-<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">字幕先遮住。點一句，會從那裡再播一次。連點兩下，會顯示那一句的原文和中文；再連點兩下，就會遮回去。按「跟讀」，每播完一個完整的句子就會停下來讓你唸，唸完再按「再練一次」或「下一句」。畫面會自動跟著正在播的句子；你往前往後翻的時候會先停住，停手 4 秒後再跟上。想之後再練，按左邊的「＋加入」：前後約一分鐘會放進聽力練習（左邊有紅線的部分），這一句也會加入不熟句。<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語。（第 48 版）</p><div id="cues"></div><div id="sds"></div></div>
+<div id="subs" hidden><button id="lmo" style="display:block;width:calc(100% - 40px);margin:14px 20px 0">聽力練習</button><p id="smsg" role="status" style="padding:12px 20px 0" hidden></p><p class="sm" style="padding:12px 20px 0">字幕先遮住。點一句，會從那裡再播一次。連點兩下，會顯示那一句的原文和中文；再連點兩下，就會遮回去。按「跟讀」，每播完一個完整的句子就會停下來讓你唸，唸完再按「再練一次」或「下一句」。畫面會自動跟著正在播的句子；你往前往後翻的時候會先停住，停手 4 秒後再跟上。想之後再練，按左邊的「＋加入」：前後約一分鐘會放進聽力練習（左邊有紅線的部分），這一句也會加入不熟句。<span id="how">點影片</span>可以暫停。按住一個字可以加入不熟，按住後滑到另一個字就能選片語。（第 49 版）</p><div id="cues"></div><div id="sds"></div></div>
 <div class="in" id="alt" hidden style="border-bottom:2px solid var(--line)"><p>影片在這裡載入不了，請換到瀏覽器打開：</p><div class="g"><a class="b go" id="aSa">用 Safari 打開</a><a class="b" id="aCh">用 Chrome 打開</a></div><p class="sm">如果 app 是從主畫面打開的，常會這樣。把圖示重新加到主畫面，並關掉「以網頁 App 打開」，就不會再發生。</p></div>
 <div class="in" id="gen" hidden>
 <h2 style="margin:0;font-size:25px;line-height:1.3">用 Gemini 產生字幕</h2><div id="gau"><label for="gqi" style="font-weight:700">Apple Podcasts 連結，或節目和單集名稱</label><input id="gqi" type="search" enterkeyhint="search" class="fi" autocomplete="off"><button id="gqg" style="width:100%;margin-top:10px">尋找</button><p id="gqm" class="sm" role="status" style="margin-top:8px" hidden></p><a class="b" id="gdl" target="_blank" rel="noopener noreferrer" style="margin-top:8px" hidden>下載音檔</a><div id="gqh"></div><label for="gaf" style="font-weight:700;display:block;margin-top:18px">或選擇手機裡的音檔（MP3 最好）</label><input id="gaf" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" class="fi" style="padding:10px 14px"></div><p id="gti" class="sm"></p><div id="gan" hidden><label for="gnm" style="font-weight:700">名稱</label><input id="gnm" type="text" class="fi" autocomplete="off"></div>
@@ -47,14 +47,15 @@ body:not(.lm):not(.syn) .hide .cue:not(.see) :is(b,i){filter:blur(8px)}#b4{displ
 <div id="gres" hidden style="display:grid;gap:12px"><button id="gcp" class="go">複製字幕</button><a class="b" id="gap" target="_blank">打開 app，貼上</a><textarea id="gt" rows="9" class="fi" readonly aria-label="產生的字幕"></textarea></div>
 <details><summary style="min-height:46px;font-weight:700;cursor:pointer">進階設定</summary><div style="display:grid;gap:10px;margin-top:8px"><label for="gmo">Gemini 模型</label><select id="gmo" class="fi"><option value="gemini-flash-lite-latest">Flash-Lite 最新版（最快，預設）</option><option value="gemini-flash-latest">Flash 最新版（較準、較慢）</option><option value="gemini-pro-latest">Pro 最新版（最準、最慢）</option></select><button id="gclr">清除金鑰</button></div></details></div>
 <div class="in" id="one">
-<p id="msg" role="status" hidden></p>
-<div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
 <button id="play" class="go">播放這一句</button>
+<p id="msg" role="status" hidden></p>
+<div id="hm" hidden><p class="sm" style="margin:0 0 8px">現在是別的句子，不是你從 app 打開的那一句。</p><button id="hb">回到剛才打開的句子</button></div>
 <div class="g3" id="spd" role="group" aria-label="播放速度"><button data-rate="0.75" aria-pressed="false">慢速</button><button data-rate="1" aria-pressed="true">正常</button><button data-rate="1.5" aria-pressed="false">1.5 倍</button></div>
 <div class="g"><button id="loop" aria-pressed="true">重複播放</button><button id="auto" aria-pressed="true">自動播放</button><button id="back">往前 3 秒</button><button id="on">繼續往下播</button></div>
 <button id="show" hidden>顯示原句</button>
 <div id="both" hidden><p id="s"></p><p id="z"></p></div>
-<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 48 版）</p>
+<p class="sm" id="tip">按「暫停」可以停下來。不想每次自動播或重複播，按一下就能關掉，下次也會記得。（第 49 版）</p>
+<div class="g" id="nav" hidden><button id="prev">上一句</button><button id="next">下一句</button></div>
 <button id="whole" hidden>看整部影片和字幕</button>
 <div class="g"><button id="close">關閉這一頁</button><a class="b" id="yt" target="_blank">YouTube</a></div>
 </div>
@@ -66,7 +67,7 @@ body:not(.lm):not(.syn) .hide .cue:not(.see) :is(b,i){filter:blur(8px)}#b4{displ
 const $=i=>document.getElementById(i);let v='',t=0,e=0,P=null,ready=false,loop=true,auto=true,free=false,rate=1,list=[],at=-1,pod=null;
 const keep=(k,x)=>{try{localStorage.setItem('fx-'+k,x?1:0)}catch{}};try{loop=localStorage.getItem('fx-loop')!=='0';auto=localStorage.getItem('fx-auto')!=='0'}catch{}
 const marks=()=>{$('loop').setAttribute('aria-pressed',loop&&!free);$('auto').setAttribute('aria-pressed',auto)};
-const say=x=>{for(const i of['msg','smsg','lmsg']){$(i).textContent=x;$(i).hidden=!x}};
+let sayT=0,home=0;const say=x=>{if($('msg').hidden===!!x)sayT=Date.now();for(const i of['msg','smsg','lmsg']){$(i).textContent=x;$(i).hidden=!x}};
 /* the address as the app gave it: needed for a reload and for opening it in another browser */
 const ses=(k,x)=>{try{if(x===undefined)return sessionStorage.getItem('fx-'+k);sessionStorage.setItem('fx-'+k,x)}catch{return null}};
 let full=location.hash,gen=false;
@@ -88,7 +89,7 @@ async function read(){
   if(lm)lmOff();want0=/^\d+$/.test(q.get('at')||'')?+q.get('at'):-1;lis=/^[1-5]$/.test(q.get('l')||'')?q.get('l'):'';if(v&&/^\d+(x\d+)*$/.test(q.get('k')||'')&&mem('mk-'+v)==null)mem('mk-'+v,JSON.stringify(q.get('k').split('x').map(Number)));
   if(v&&/^\d+x\d+x[1-4]x\d+(z\d+x\d+x[1-4]x\d+)*$/.test(q.get('sg')||'')){const l=sgGet();for(const x of q.get('sg').split('z').map(y=>y.split('x').map(Number))){const o=l.findIndex(y=>y[0]===x[0]);if(o<0)l.push(x);else if(x[3]>l[o][3])l[o]=x}sgSet(l)}subsOff();const s=(q.get('s')||'').slice(0,600);
   let raw='';try{raw=new TextDecoder().decode(Uint8Array.from(atob((q.get('d')||'').replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))}catch{}
-  list=raw.split('\n').map(x=>{const[a,b,s,z]=x.split('\t');return{t:+a,e:+b,s:s||'',z:z||''}}).filter(x=>x.s&&x.t>=0&&x.e>x.t).slice(0,300);at=list.findIndex(x=>x.s===s&&x.t===t);if(at<0)list=[];
+  list=raw.split('\n').map(x=>{const[a,b,s,z]=x.split('\t');return{t:+a,e:+b,s:s||'',z:z||''}}).filter(x=>x.s&&x.t>=0&&x.e>x.t).slice(0,300);at=list.findIndex(x=>x.s===s&&x.t===t);if(at<0)list=[];home=at;
   text(s,(q.get('z')||'').slice(0,400));
   label();marks();$('loop').hidden=$('on').hidden=!e;
   $('yt').hidden=!v||!!pod;$('yt').href='https://www.youtube.com/watch?v='+v+'&t='+Math.floor(t)+'s';
@@ -147,7 +148,7 @@ function subsOff(){S=pend=null;document.body.classList.remove('subs');$('subs').
 let pend=null,stage='';
 /* the first time a video does not load, try again from the short address by itself; after that, offer a real browser */
 const once=()=>{const k='try-'+v;if(ses(k))return false;ses(k,1);if(!ses(k))return false;away=true;location.reload();return true};
-function elsewhere(){if(pod)return;const u=location.host+location.pathname+'?r=48'+full;$('aSa').href='x-safari-https://'+u;$('aCh').href='googlechromes://'+u;$('alt').hidden=false}
+function elsewhere(){if(pod)return;const u=location.host+location.pathname+'?r=49'+full;$('aSa').href='x-safari-https://'+u;$('aCh').href='googlechromes://'+u;$('alt').hidden=false}
 
 function soon(o,m){pend={o,m};document.body.classList.add('subs');$('subs').hidden=$('bar').hidden=false;$('one').hidden=true;$('cues').textContent='';
   if(ready||pod)return arrive();say('影片載入中，字幕接著就會出現…');setTimeout(()=>{if(pend&&!ready){if(once())return;elsewhere();arrive();say('影片載入太久（'+(stage||'等待 YouTube')+'）。字幕先放出來，請按「重新載入」再試。');$('sp').hidden=false}},14000)}
@@ -272,7 +273,7 @@ for(const n of['pointerup','pointercancel'])document.addEventListener(n,()=>{dro
 for(const k of['cues','sds'])$(k).addEventListener('contextmenu',e=>e.preventDefault());
 $('cues').addEventListener('click',e=>{if(eaten&&Date.now()<eaten){eaten=0;return}const vc=e.target.closest('.cue');const a=e.target.closest('.add');if(a)return plus(+a.dataset.a);if(vc&&!lm&&!syncing){const n=+vc.dataset.n,two=tap1.n===n&&Date.now()-tap1.t<450;clearTimeout(tapZ);tap1={n:two?-1:n,t:Date.now()};if(two)flip(vc);else play(L[n].t);still=0;return rest(two?300:700)}const c=e.target.closest('.cue');if(c&&syncing)return syncTo(L[+c.dataset.n].t);if(c&&lm)return lmLine(+c.dataset.n);if(c)play(L[+c.dataset.n].t)});
 function text(s,z=''){$('s').textContent=s;$('z').textContent=z;$('both').hidden=true;$('show').hidden=!s;$('show').textContent=z?'顯示原句和翻譯':'顯示原句';
-  $('nav').hidden=list.length<2;$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;$('next').textContent=list.length>1?`下一句 ${at+1}/${list.length}`:'下一句'}
+  $('nav').hidden=list.length<2;$('hm').hidden=at===home;$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;$('next').textContent=list.length>1?`下一句 ${at+1}/${list.length}`:'下一句'}
 function go(n){const x=list[at+n];if(!x)return;at+=n;t=x.t;e=x.e;free=false;text(x.s,x.z);from(t)}
 const label=()=>$('play').textContent=ready&&P.getPlayerState?.()===1?'暫停':e?'播放這一句':'從這裡播放';
 let wait=0,bad=false;
@@ -610,7 +611,8 @@ setInterval(()=>{
   if(st===0&&loop&&n>=t)return again();
   if(st===1&&n>=e&&n<e+3){if(loop)again();else P.pauseVideo()}},150);
 $('play').onclick=()=>{if(!ready&&$('play').textContent==='重新載入')return location.reload();if(ready&&P.getPlayerState()===1){back=0;return P.pauseVideo()}free=!e;from(t)};
-$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+/* a message that comes or goes moves the buttons: a tap at that very moment was meant for something else */
+const sure=n=>{if(Date.now()-sayT>700)go(n)};$('prev').onclick=()=>sure(-1);$('next').onclick=()=>sure(1);$('hb').onclick=()=>go(home-at);
 /* only one of these pages at a time: a new one asks the older ones to stop and close */
 const me=Math.random();try{const c=new BroadcastChannel('fxplayer');c.onmessage=x=>{const d=x.data;if(d===me||d?.me===me)return;if(d?.y&&Y&&(d.y<Y||d.y===Y&&!document.hidden))return;if(ready)P.pauseVideo();window.close()};if(location.hash)setTimeout(()=>c.postMessage({me,y:Y}),50);addEventListener('hashchange',()=>setTimeout(()=>c.postMessage({me,y:Y}),50))}catch{}
 $('close').onclick=()=>{if(ready)P.pauseVideo();window.close();setTimeout(()=>say('這個瀏覽器不讓網頁自己關閉，請直接關掉這個分頁。'),400)};
